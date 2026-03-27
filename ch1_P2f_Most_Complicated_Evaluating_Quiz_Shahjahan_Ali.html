@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Most Complicated Evaluating MCQ Quiz | Shahjahan Ali</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+header { background: #222; color: #fff; padding: 15px; text-align: center; font-size: 22px; }
+.container { max-width: 1000px; margin: auto; background: #fff; padding: 20px; }
+.tab-buttons { display: flex; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-buttons button {
+  padding: 10px 20px; margin: 5px; border: none; background: #333; color: #fff;
+  border-radius: 5px; cursor: pointer; font-size: 16px;
+}
+.tab-buttons button.active { background: #007bff; }
+.question { margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #ccc; }
+.q-title { font-weight: bold; margin-bottom: 8px; }
+.options label { display: block; padding: 4px 6px; border-radius: 4px; }
+.options input { margin-right: 6px; }
+.correct { background: #c8f7c5; }
+.wrong { background: #f7c5c5; }
+button.submit-btn, button.reset-btn, button.print-btn {
+  padding: 10px 20px; border: none; margin: 10px 5px; font-size: 16px;
+  border-radius: 5px; cursor: pointer; color: white;
+}
+.submit-btn { background: #28a745; }
+.reset-btn { background: #dc3545; }
+.print-btn { background: #007bff; }
+.timer { font-size: 20px; font-weight: bold; text-align: center; color: #d00; margin-bottom: 15px; }
+.dev-tools {
+  margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px;
+}
+.dev-tools button {
+  padding: 8px 15px; border: none; border-radius: 5px; margin: 5px;
+  cursor: pointer; color: white; font-size: 14px;
+}
+.dev-tools .correct-fill { background: #28a745; }
+.dev-tools .wrong-fill { background: #dc3545; }
+.dev-tools .self-fill { background: #17a2b8; }
+.dev-tools .clear-fill { background: #6c757d; }
+.result-box {
+  padding: 20px; background: #eef; border-radius: 10px; margin-top: 20px;
+  font-size: 18px; display: none;
+}
+.tab { display: none; }
+.tab.active { display: block; }
+@media (max-width: 600px) {
+  .q-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header>Most Complicated Evaluating MCQ Quiz — <b>Shahjahan Ali</b></header>
+<div class="container">
+  <div class="timer">Time Left: <span id="time">30:00</span></div>
+  <div class="tab-buttons">
+    <button id="btn-bn" class="active" onclick="showTab('bangla')">Bangla</button>
+    <button id="btn-en" onclick="showTab('english')">English</button>
+  </div>
+
+  <div id="bangla" class="tab active">
+    <div id="quiz-bn"></div>
+  </div>
+
+  <div id="english" class="tab">
+    <div id="quiz-en"></div>
+  </div>
+
+  <button class="submit-btn" onclick="submitQuiz()">Submit</button>
+  <button class="reset-btn" onclick="resetQuiz()">Reset</button>
+  <button class="print-btn" onclick="window.print()">Print Report</button>
+
+  <div class="result-box" id="result"></div>
+
+  <div class="dev-tools">
+    <h3>🔧 Dev / Self-Test Tools</h3>
+    <button class="self-fill" onclick="selfTest()">Run Self-Test</button>
+    <button class="correct-fill" onclick="fillCorrect()">Fill All Correct</button>
+    <button class="wrong-fill" onclick="fillWrong()">Fill All Wrong</button>
+    <button class="clear-fill" onclick="resetQuiz()">Clear All</button>
+  </div>
+</div>
+
+<script>
+const questions = [{"id": 1, "bn_q": "১) নিচের কোনটি অবশ্যই অমূলদ সংখ্যা?", "bn_options": ["√2 + √3", "√2 + √8", "√75 ÷ √3", "√18 − 3√2"], "en_q": "1) Which of the following is definitely irrational?", "en_options": ["√2 + √3", "√2 + √8", "√75 ÷ √3", "√18 − 3√2"], "answer": 0}, {"id": 2, "bn_q": "২) যদি (√a − √b) মূলদ হয় এবং a, b উভয়ই ধনাত্মক পূর্ণবর্গ নয়, তবে নিচের কোনটি সম্ভব নয়?", "bn_options": ["a = 2, b = 8", "a = 18, b = 2", "a = 12, b = 3", "a = 5, b = 20"], "en_q": "2) If (√a − √b) is rational and a, b are positive non-perfect squares, which is NOT possible?", "en_options": ["a = 2, b = 8", "a = 18, b = 2", "a = 12, b = 3", "a = 5, b = 20"], "answer": 3}, {"id": 3, "bn_q": "৩) x = √5 − √2 হলে, x অমূলদ না মূলদ?", "bn_options": ["অমূলদ, কারণ দুইটি অমূলদ সংখ্যার বিয়োগ", "মূলদ, কারণ যোগফল পূর্ণসংখ্যা হয়", "অমূলদ, কারণ √5 ও √2 পরস্পরের গুণিতক নয়", "নির্ণয় করা যায় না"], "en_q": "3) If x = √5 − √2, is x rational or irrational?", "en_options": ["Irrational, because it is difference of two irrationals", "Rational, because their sum is an integer", "Irrational, because √5 and √2 are not multiples of each other", "Cannot be determined"], "answer": 2}, {"id": 4, "bn_q": "৪) নিচের কোনটি সবসময় মূলদ হবে, যেকোনো বাস্তব x এর জন্য?", "bn_options": ["(√x)² − x", "√x − √x", "√(x²)", "x − √x"], "en_q": "4) Which of the following is always rational for any real x where it is defined?", "en_options": ["(√x)² − x", "√x − √x", "√(x²)", "x − √x"], "answer": 1}, {"id": 5, "bn_q": "৫) যদি √a + √b মূলদ হয়, তবে নিচের কোন শর্তটি অবশ্যই সত্য?", "bn_options": ["a এবং b উভয়ই পূর্ণবর্গ", "a এবং b উভয়ই অমূলদ", "√a ও √b পরস্পরের বিপরীত চিহ্নের", "a = b"], "en_q": "5) If √a + √b is rational, which condition must hold?", "en_options": ["Both a and b are perfect squares", "Both a and b are irrational", "√a and √b have opposite signs", "a = b"], "answer": 0}, {"id": 6, "bn_q": "৬) নিচের কোনটি অমূলদ হওয়া নিশ্চিত নয় (অর্থাৎ কখনো মূলদও হতে পারে)?", "bn_options": ["√n, যেখানে n পূর্ণবর্গ নয়", "√2 × √3", "√(n²)", "√5 + √20"], "en_q": "6) Which of the following is NOT guaranteed to be irrational (i.e., can be rational sometimes)?", "en_options": ["√n, where n is not a perfect square", "√2 × √3", "√(n²)", "√5 + √20"], "answer": 2}, {"id": 7, "bn_q": "৭) যদি x = √2 + √3 হয়, তবে x² − 10 এর প্রকৃতি কী?", "bn_options": ["মূলদ", "অমূলদ", "শূন্য", "নির্ণেয় নয়"], "en_q": "7) If x = √2 + √3, what is the nature of x² − 10?", "en_options": ["Rational", "Irrational", "Zero", "Cannot be determined"], "answer": 0}, {"id": 8, "bn_q": "৮) নিচের কোন রাশিটির মান কখনোই পূর্ণসংখ্যা হতে পারে না?", "bn_options": ["√(n) যেখানে n = 2", "√(n² + 1) যেখানে n পূর্ণসংখ্যা", "√(4n²) যেখানে n পূর্ণসংখ্যা", "√(n² − 1) যেখানে n ≥ 2"], "en_q": "8) Which expression can never be an integer?", "en_options": ["√n where n = 2", "√(n² + 1) for integer n", "√(4n²) for integer n", "√(n² − 1) for n ≥ 2"], "answer": 1}, {"id": 9, "bn_q": "৯) যদি √a − √b অমূলদ এবং √a + √b মূলদ হয়, তবে কী বলা যায়?", "bn_options": ["a ও b উভয়ই পূর্ণবর্গ", "a পূর্ণবর্গ, b নয়", "b পূর্ণবর্গ, a নয়", "a ও b কেউই পূর্ণবর্গ নয়"], "en_q": "9) If √a − √b is irrational but √a + √b is rational, what can be said?", "en_options": ["Both a and b are perfect squares", "a is a perfect square, b is not", "b is a perfect square, a is not", "Neither a nor b is a perfect square"], "answer": 1}, {"id": 10, "bn_q": "১০) কোনটি সবসময় অমূলদ হবে, যেখানে n একটি ধনাত্মক পূর্ণবর্গ নয়?", "bn_options": ["√n", "√n + √n", "2√n", "√n − √n"], "en_q": "10) Which is always irrational when n is a positive non-perfect square?", "en_options": ["√n", "√n + √n", "2√n", "√n − √n"], "answer": 2}, {"id": 11, "bn_q": "১১) যদি x মূলদ এবং y অমূলদ হয়, তবে নিচের কোনটি অবশ্যই অমূলদ?", "bn_options": ["x + y", "x − x", "xy − xy", "x/y যেখানে y ≠ 0"], "en_q": "11) If x is rational and y is irrational, which expression must be irrational?", "en_options": ["x + y", "x − x", "xy − xy", "x/y where y ≠ 0"], "answer": 0}, {"id": 12, "bn_q": "১২) √(a) + √(b) অমূলদ হলে নিচের কোন মন্তব্যটি সঠিক নয়?", "bn_options": ["a ও b পূর্ণবর্গ হতে পারে", "a পূর্ণবর্গ, b নয় হতে পারে", "a ও b কেউই পূর্ণবর্গ নয় হতে পারে", "a = b হলে সবসময় মূলদ হয়"], "en_q": "12) If √a + √b is irrational, which statement is NOT correct?", "en_options": ["a and b can both be perfect squares", "a can be perfect square and b not", "Both a and b can be non-perfect squares", "If a = b, it is always rational"], "answer": 0}, {"id": 13, "bn_q": "১৩) নিচের কোন জোড়া (x, y) এর জন্য √x + √y মূলদ হতে পারে?", "bn_options": ["x = 2, y = 3", "x = 8, y = 2", "x = 5, y = 20", "x = 7, y = 28"], "en_q": "13) For which pair (x, y) can √x + √y be rational?", "en_options": ["x = 2, y = 3", "x = 8, y = 2", "x = 5, y = 20", "x = 7, y = 28"], "answer": 2}, {"id": 14, "bn_q": "১৪) যদি √(2) + √(3) = k (অমূলদ), তবে নিচের কোনটি নিশ্চিতভাবেই অমূলদ?", "bn_options": ["2k", "k − √2", "k² − 10", "k² − 2√6"], "en_q": "14) If √2 + √3 = k (irrational), which of the following is guaranteed to be irrational?", "en_options": ["2k", "k − √2", "k² − 10", "k² − 2√6"], "answer": 1}, {"id": 15, "bn_q": "১৫) √a × √b মূলদ, কিন্তু √a + √b অমূলদ; নিচের কোনটি সম্ভব?", "bn_options": ["a = 2, b = 8", "a = 3, b = 12", "a = 5, b = 5", "a = 2, b = 18"], "en_q": "15) √a × √b is rational but √a + √b is irrational; which is possible?", "en_options": ["a = 2, b = 8", "a = 3, b = 12", "a = 5, b = 5", "a = 2, b = 18"], "answer": 3}, {"id": 16, "bn_q": "১৬) যদি n একটি বিজোড় পূর্ণসংখ্যা হয়, তবে √(n² + 1) এর প্রকৃতি কী?", "bn_options": ["সর্বদা পূর্ণসংখ্যা", "সর্বদা অমূলদ", "কখনো মূলদ, কখনো অমূলদ", "নির্ণীত নয়"], "en_q": "16) If n is an odd integer, what is the nature of √(n² + 1)?", "en_options": ["Always integer", "Always irrational", "Sometimes rational, sometimes irrational", "Not determined"], "answer": 1}, {"id": 17, "bn_q": "১৭) নিচের কোনটি অমূলদ প্রমাণ করতে বর্গের ধারণা সবচেয়ে সরাসরি কাজে লাগে?", "bn_options": ["√২", "√৩/√২", "√৫ − √২", "√৭/২"], "en_q": "17) For which of the following is the idea of squaring most directly used to prove irrationality?", "en_options": ["√2", "√3/√2", "√5 − √2", "√7/2"], "answer": 0}, {"id": 18, "bn_q": "১৮) নিচের কোন রাশিটির মান সবসময় মূলদ হবে না?", "bn_options": ["(√n)² যেখানে n পূর্ণসংখ্যা", "√(4n²) যেখানে n পূর্ণসংখ্যা", "√(n) × √(n) যেখানে n পূর্ণসংখ্যা", "√(2n) যেখানে n পূর্ণসংখ্যা"], "en_q": "18) Which of the following is NOT always rational?", "en_options": ["(√n)² where n is integer", "√(4n²) where n is integer", "√n × √n where n is integer", "√(2n) where n is integer"], "answer": 3}, {"id": 19, "bn_q": "১৯) যদি x অমূলদ হয়, তবে নিচের কোনটি অবশ্যই অমূলদ নয়?", "bn_options": ["x + 1", "x − 1", "x × 0", "x × 2"], "en_q": "19) If x is irrational, which of the following is NOT necessarily irrational?", "en_options": ["x + 1", "x − 1", "x × 0", "x × 2"], "answer": 2}, {"id": 20, "bn_q": "২০) নিচের কোনটি মূলদ না অমূলদ—এই শ্রেণিবিভাগে সবচেয়ে সংবেদনশীল পরিবর্তন দেখায়?", "bn_options": ["√n, যেখানে n সামান্য পরিবর্তিত হয়", "n², যেখানে n সামান্য পরিবর্তিত হয়", "2n, যেখানে n সামান্য পরিবর্তিত হয়", "n/2, যেখানে n সামান্য পরিবর্তিত হয়"], "en_q": "20) Which expression is most sensitive to small changes in n with respect to rational/irrational classification?", "en_options": ["√n, where n changes slightly", "n², where n changes slightly", "2n, where n changes slightly", "n/2, where n changes slightly"], "answer": 0}];
+
+const NEGATIVE_MARKING = true;
+const NEGATIVE_PER_WRONG = 0.25;
+
+let shuffled = [];
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuizzes() {
+  shuffled = shuffleArray(questions);
+  const bnContainer = document.getElementById('quiz-bn');
+  const enContainer = document.getElementById('quiz-en');
+  bnContainer.innerHTML = '';
+  enContainer.innerHTML = '';
+
+  shuffled.forEach((q, idx) => {
+    const bnDiv = document.createElement('div');
+    bnDiv.className = 'question';
+    const bnTitle = document.createElement('div');
+    bnTitle.className = 'q-title';
+    bnTitle.textContent = q.bn_q;
+    bnDiv.appendChild(bnTitle);
+    const bnOptDiv = document.createElement('div');
+    bnOptDiv.className = 'options';
+    q.bn_options.forEach((opt, i) => {
+      const lab = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'q' + idx;
+      inp.value = i;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(' ' + opt));
+      bnOptDiv.appendChild(lab);
+    });
+    bnDiv.appendChild(bnOptDiv);
+    bnContainer.appendChild(bnDiv);
+
+    const enDiv = document.createElement('div');
+    enDiv.className = 'question';
+    const enTitle = document.createElement('div');
+    enTitle.className = 'q-title';
+    enTitle.textContent = q.en_q;
+    enDiv.appendChild(enTitle);
+    const enOptDiv = document.createElement('div');
+    enOptDiv.className = 'options';
+    q.en_options.forEach((opt, i) => {
+      const lab = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'q' + idx;
+      inp.value = i;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(' ' + opt));
+      enOptDiv.appendChild(lab);
+    });
+    enDiv.appendChild(enOptDiv);
+    enContainer.appendChild(enDiv);
+  });
+}
+
+function showTab(tab) {
+  document.getElementById('bangla').classList.remove('active');
+  document.getElementById('english').classList.remove('active');
+  document.getElementById('btn-bn').classList.remove('active');
+  document.getElementById('btn-en').classList.remove('active');
+  if (tab === 'bangla') {
+    document.getElementById('bangla').classList.add('active');
+    document.getElementById('btn-bn').classList.add('active');
+  } else {
+    document.getElementById('english').classList.add('active');
+    document.getElementById('btn-en').classList.add('active');
+  }
+}
+
+function submitQuiz() {
+  const total = shuffled.length;
+  let correct = 0;
+  let wrong = 0;
+
+  document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const selected = document.querySelector('input[name="' + name + '"]:checked');
+    if (selected) {
+      const val = parseInt(selected.value);
+      const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+
+      if (val === q.answer) {
+        correct++;
+        allInputs.forEach(inp => {
+          if (parseInt(inp.value) === val) inp.parentElement.classList.add('correct');
+        });
+      } else {
+        wrong++;
+        allInputs.forEach(inp => {
+          if (parseInt(inp.value) === val) inp.parentElement.classList.add('wrong');
+          if (parseInt(inp.value) === q.answer) inp.parentElement.classList.add('correct');
+        });
+      }
+    }
+  });
+
+  let score = correct;
+  if (NEGATIVE_MARKING) {
+    score = correct - wrong * NEGATIVE_PER_WRONG;
+  }
+  const percent = (correct / total * 100).toFixed(2);
+
+  const res = document.getElementById('result');
+  res.style.display = 'block';
+  res.innerHTML = "Total Questions: " + total + "<br>" +
+                  "Correct: " + correct + "<br>" +
+                  "Wrong: " + wrong + "<br>" +
+                  "Negative Marking: " + (NEGATIVE_MARKING ? ("-" + (wrong * NEGATIVE_PER_WRONG).toFixed(2)) : "0") + "<br>" +
+                  "Final Score: " + score.toFixed(2) + "<br>" +
+                  "Percentage (based on correct answers): " + percent + "%";
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input[type=radio]').forEach(i => i.checked = false);
+  document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+  const res = document.getElementById('result');
+  res.style.display = 'none';
+  res.innerHTML = '';
+}
+
+function fillCorrect() {
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = document.querySelectorAll('input[name="' + name + '"]');
+    allInputs.forEach(inp => {
+      inp.checked = (parseInt(inp.value) === q.answer);
+    });
+  });
+}
+
+function fillWrong() {
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+    const wrongOpt = allInputs.find(inp => parseInt(inp.value) !== q.answer);
+    if (wrongOpt) wrongOpt.checked = true;
+  });
+}
+
+function selfTest() {
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+    if (allInputs.length > 0) {
+      const rand = Math.floor(Math.random() * 4);
+      allInputs.forEach(inp => inp.checked = (parseInt(inp.value) === rand));
+    }
+  });
+  submitQuiz();
+}
+
+let timeRemaining = 30 * 60;
+const timerEl = document.getElementById('time');
+const timer = setInterval(() => {
+  timeRemaining--;
+  if (timeRemaining < 0) {
+    clearInterval(timer);
+    submitQuiz();
+    return;
+  }
+  const m = String(Math.floor(timeRemaining / 60)).padStart(2, '0');
+  const s = String(timeRemaining % 60).padStart(2, '0');
+  timerEl.textContent = m + ':' + s;
+}, 1000);
+
+renderQuizzes();
+</script>
+</body>
+</html>

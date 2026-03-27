@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro HTML Quiz – Complicated Set 3 | Shahjahan Ali</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;background:#f4f4f4;margin:0;padding:20px;}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 0 12px rgba(0,0,0,0.15);}
+h2{text-align:center;margin-top:0;}
+.question{background:#eef;padding:15px;border-radius:8px;margin-bottom:12px;}
+.options div{margin:6px 0;padding:10px;border:1px solid #aaa;border-radius:6px;
+cursor:pointer;background:white;}
+.correct{background:#c6f7c6 !important;}
+.wrong{background:#f7c6c6 !important;}
+button{padding:10px 18px;margin:8px 5px;border:0;border-radius:6px;cursor:pointer;}
+#timer{font-size:22px;font-weight:bold;color:#d00;text-align:center;margin-bottom:15px;}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>Advanced Pro HTML Quiz – Complicated Set 3<br>Branding: Shahjahan Ali</h2>
+<div id="timer">⏳ 20:00</div>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="resetQuiz()">Clear</button>
+<button onclick="fillCorrect()">Fill All Correct</button>
+<button onclick="fillWrong()">Fill All Wrong</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+let questions=[
+{q:"১) ১৮, ৩০, x, ৫০ সমানুপাতিক হলে x কত?",opts:["২০","২৫","৩০","৩৩.৩"],ans:1},
+{q:"২) a:b = ৭:৯ এবং b:c = ১৫:২২ ⇒ a:c?",opts:["৭:৩০","৭:২২","৭:৩৩","৭:৩৬"],ans:0},
+{q:"৩) ২০% লাভে SP = ৯৬০। CP?",opts:["৭২০","৭৬০","৮০০","৮২০"],ans:2},
+{q:"৪) x:y = ৫:৮, y−x=২১ ⇒ y?",opts:["৩৫","৪০","৪২","৪৮"],ans:3},
+{q:"৫) CP=১০০০; +৩০% লাভ → −২৫% ক্ষতি → SP?",opts:["৯৭৫","১০০০","১০৫০","১১২৫"],ans:0},
+{q:"৬) ৫, x, ৪৫ সমানুপাতিক ⇒ x?",opts:["১২","১৫","১৮","২০"],ans:1},
+{q:"৭) ২৫% ক্ষতিতে SP=৯০০; ২০% লাভে SP?",opts:["১৪৪০","১৫০০","১৫৬০","১৬০০"],ans:2},
+{q:"৮) গতি ২০% কমলে সময় কত % বাড়ে?",opts:["২০%","২৫%","৩০%","৩৩.৩%"],ans:3},
+{q:"৯) x:২৪ = ৭২:৩৬ ⇒ x?",opts:["৩৬","৪৮","৫২","৫৪"],ans:1},
+{q:"১০) CP=৮০০; SP=৬৮০ ⇒ ক্ষতি%?",opts:["১০%","১২%","১৫%","২০%"],ans:2},
+{q:"১১) ৪,৬,x,২১ সমানুপাতিক ⇒ x?",opts:["১২","১৩.৫","১৪","১৫.৫"],ans:2},
+{q:"১২) দাম +২৫% তারপর +২০% ⇒ মোট বৃদ্ধি?",opts:["৫০%","৪৮%","৫২%","৫৫%"],ans:1},
+{q:"১৩) CP=১৫০০, SP=১৮৭৫ ⇒ লাভ%?",opts:["২০%","২২%","২৫%","৩০%"],ans:2},
+{q:"১৪) a:b=১২:১৭; b−a=২৫ ⇒ b?",opts:["৬০","৬২.৫","৬৫","৬৮"],ans:1},
+{q:"১৫) ৯, x, ৪৯ সমানুপাতিক ⇒ x?",opts:["১৮","২১","২৪.৫","২৭"],ans:3},
+{q:"১৬) SP=৭৫% CP ⇒ ক্ষতি%?",opts:["২০%","২৫%","৩০%","৩৫%"],ans:1},
+{q:"১৭) অনুপাত ১১:১৪; পার্থক্য=২৪ ⇒ বড় সংখ্যা?",opts:["৬৬","৭০","৭২","৭৮"],ans:1},
+{q:"১৮) SP=১২০০, ৫০% লাভ ⇒ CP?",opts:["৭০০","৮০০","৭৫০","৬০০"],ans:3},
+{q:"১৯) a:b=b:c; c−b=১৬; b−a=১২ ⇒ a:b:c?",opts:["২:৩:৫","৩:৫:৭","৪:৬:৮","নির্ণয়যোগ্য নয়"],ans:3},
+{q:"২০) CP=১২৫০; +১০% তারপর −১০% ⇒ SP?",opts:["১২১৫","১২৫০","১২৩৭.৫","১২৫৫"],ans:2},
+{q:"২১) ২৪,৩৬,x সমানুপাতিক ⇒ x?",opts:["৫৪","৬০","৬৪","৭২"],ans:1},
+{q:"২২) ৪০% লাভে SP=১৪০০ ⇒ CP?",opts:["৯৫০","১০০০","১০৫০","১১০০"],ans:1},
+{q:"২৩) বিক্রেতা CP এর ২০% ছাড় দিয়েও ২৫% লাভ ⇒ Marked Price?",opts:["১৫০০","১৮০০","২০০০","২২৫০"],ans:3},
+{q:"২৪) x/৪২ = ৩৫/২১ ⇒ x?",opts:["৭০","৭২","৭৪","৮০"],ans:0},
+{q:"২৫) CP=২০০০; +১০% তারপর +২০% ⇒ SP?",opts:["২৫০০","২৬৪০","২৭০০","২৮০০"],ans:1}
+];
+
+let quizDiv=document.getElementById("quiz");
+function loadQuiz(){
+ questions.forEach((q,i)=>{
+  let h=`<div class='question'><b>${q.q}</b><div class='options'>`;
+  q.opts.forEach((o,idx)=>{
+    h+=`<div onclick='select(${i},${idx},this)'>${o}</div>`;
+  });
+  h+="</div></div>";
+  quizDiv.innerHTML+=h;
+ });
+}
+loadQuiz();
+
+let userAns=Array(questions.length).fill(null);
+
+function select(q,i,el){
+ userAns[q]=i;
+ let opts=el.parentNode.children;
+ for(let x of opts){x.classList.remove("correct","wrong");x.style.background="white";}
+ el.style.background="#ddd";
+}
+
+function submitQuiz(){
+ let score=0;
+ document.querySelectorAll(".question").forEach((qDiv,qi)=>{
+  let chosen=userAns[qi];
+  let correct=questions[qi].ans;
+  let opts=qDiv.querySelectorAll(".options div");
+  opts.forEach((op,oi)=>{
+    op.classList.remove("correct","wrong");
+    if(oi===correct) op.classList.add("correct");
+    if(chosen===oi && chosen!==correct) op.classList.add("wrong");
+  });
+  if(chosen===correct) score++;
+ });
+ document.getElementById("result").innerHTML="Your Score: "+score+" / "+questions.length;
+}
+
+function resetQuiz(){
+ userAns.fill(null);
+ document.querySelectorAll(".options div").forEach(op=>{
+  op.classList.remove("correct","wrong");
+  op.style.background="white";
+ });
+ document.getElementById("result").innerHTML="";
+}
+
+function fillCorrect(){ userAns=questions.map(q=>q.ans); submitQuiz(); }
+function fillWrong(){ userAns=questions.map(q=> q.ans===0?1:0 ); submitQuiz(); }
+
+// Timer
+let sec=1200;
+setInterval(()=>{
+ if(sec<=0) return;
+ sec--;
+ let m=Math.floor(sec/60), s=sec%60;
+ document.getElementById("timer").innerHTML="⏳ "+m+":"+(s<10?"0"+s:s);
+},1000);
+</script>
+
+</body>
+</html>

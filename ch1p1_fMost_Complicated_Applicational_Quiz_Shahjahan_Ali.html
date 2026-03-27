@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Most Complicated Applicational MCQ Quiz | Shahjahan Ali</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+header { background: #222; color: #fff; padding: 15px; text-align: center; font-size: 22px; }
+.container { max-width: 1000px; margin: auto; background: #fff; padding: 20px; }
+.tab-buttons { display: flex; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-buttons button {
+  padding: 10px 20px; margin: 5px; border: none; background: #333; color: #fff;
+  border-radius: 5px; cursor: pointer; font-size: 16px;
+}
+.tab-buttons button.active { background: #007bff; }
+.question { margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #ccc; }
+.q-title { font-weight: bold; margin-bottom: 8px; }
+.options label { display: block; padding: 4px 6px; border-radius: 4px; }
+.options input { margin-right: 6px; }
+.correct { background: #c8f7c5; }
+.wrong { background: #f7c5c5; }
+button.submit-btn, button.reset-btn, button.print-btn {
+  padding: 10px 20px; border: none; margin: 10px 5px; font-size: 16px;
+  border-radius: 5px; cursor: pointer; color: white;
+}
+.submit-btn { background: #28a745; }
+.reset-btn { background: #dc3545; }
+.print-btn { background: #007bff; }
+.timer { font-size: 20px; font-weight: bold; text-align: center; color: #d00; margin-bottom: 15px; }
+.dev-tools {
+  margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px;
+}
+.dev-tools button {
+  padding: 8px 15px; border: none; border-radius: 5px; margin: 5px;
+  cursor: pointer; color: white; font-size: 14px;
+}
+.dev-tools .correct-fill { background: #28a745; }
+.dev-tools .wrong-fill { background: #dc3545; }
+.dev-tools .self-fill { background: #17a2b8; }
+.dev-tools .clear-fill { background: #6c757d; }
+.result-box {
+  padding: 20px; background: #eef; border-radius: 10px; margin-top: 20px;
+  font-size: 18px; display: none;
+}
+.tab { display: none; }
+.tab.active { display: block; }
+@media (max-width: 600px) {
+  .q-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header>Most Complicated Applicational MCQ Quiz — <b>Shahjahan Ali</b></header>
+<div class="container">
+  <div class="timer">Time Left: <span id="time">30:00</span></div>
+  <div class="tab-buttons">
+    <button id="btn-bn" class="active" onclick="showTab('bangla')">Bangla</button>
+    <button id="btn-en" onclick="showTab('english')">English</button>
+  </div>
+
+  <div id="bangla" class="tab active">
+    <div id="quiz-bn"></div>
+  </div>
+
+  <div id="english" class="tab">
+    <div id="quiz-en"></div>
+  </div>
+
+  <button class="submit-btn" onclick="submitQuiz()">Submit</button>
+  <button class="reset-btn" onclick="resetQuiz()">Reset</button>
+  <button class="print-btn" onclick="window.print()">Print Report</button>
+
+  <div class="result-box" id="result"></div>
+
+  <div class="dev-tools">
+    <h3>🔧 Dev / Self-Test Tools</h3>
+    <button class="self-fill" onclick="selfTest()">Run Self-Test</button>
+    <button class="correct-fill" onclick="fillCorrect()">Fill All Correct</button>
+    <button class="wrong-fill" onclick="fillWrong()">Fill All Wrong</button>
+    <button class="clear-fill" onclick="resetQuiz()">Clear All</button>
+  </div>
+</div>
+
+<script>
+const questions = [{"id": 1, "bn_q": "১) যদি x = √5 + √3 হয়, তবে x² এর মান কত?", "bn_options": ["৮ + ২√১৫", "৮ − ২√১৫", "৫ + ৩√১৫", "৫ + √১৫"], "en_q": "1) If x = √5 + √3, what is the value of x²?", "en_options": ["8 + 2√15", "8 − 2√15", "5 + 3√15", "5 + √15"], "answer": 0}, {"id": 2, "bn_q": "২) √(7 + 4√3) কে সরলতম আকারে লেখো।", "bn_options": ["√3 + 2", "2√3 + 1", "3 + 2√3", "2 + √7"], "en_q": "2) Express √(7 + 4√3) in simplest surd form.", "en_options": ["√3 + 2", "2√3 + 1", "3 + 2√3", "2 + √7"], "answer": 0}, {"id": 3, "bn_q": "৩) কোন n-এর মানের জন্য √(n + 6√5) = √5 + 3 হবে?", "bn_options": ["n = 4", "n = 5", "n = 10", "n = 11"], "en_q": "3) For what value of n does √(n + 6√5) = √5 + 3 hold?", "en_options": ["n = 4", "n = 5", "n = 10", "n = 11"], "answer": 2}, {"id": 4, "bn_q": "৪) (2√2 − √3)(2√2 + √3) এর মান কত?", "bn_options": ["১", "২", "৫", "৭"], "en_q": "4) What is the value of (2√2 − √3)(2√2 + √3)?", "en_options": ["1", "2", "5", "7"], "answer": 2}, {"id": 5, "bn_q": "৫) √8 × √12 × √6 এর সরলতম মান কত?", "bn_options": ["24√2", "24√3", "16√6", "8√18"], "en_q": "5) What is the simplest value of √8 × √12 × √6?", "en_options": ["24√2", "24√3", "16√6", "8√18"], "answer": 1}, {"id": 6, "bn_q": "৬) যদি a = √3 − √2 হয়, তবে 1/a এর মান কত?", "bn_options": ["√3 + √2", "(√3 + √2)/2", "(√3 + √2)", "(√3 + √2)/1"], "en_q": "6) If a = √3 − √2, what is the value of 1/a?", "en_options": ["√3 + √2", "(√3 + √2)/2", "(√3 + √2)", "(√3 + √2)/1"], "answer": 0}, {"id": 7, "bn_q": "৭) (√11 + √7)(√11 − √7) + (√11)² এর মান কত?", "bn_options": ["২২", "১৮", "১১", "৪"], "en_q": "7) What is the value of (√11 + √7)(√11 − √7) + (√11)²?", "en_options": ["22", "18", "11", "4"], "answer": 0}, {"id": 8, "bn_q": "৮) কোনটি অমূলদ সংখ্যা?", "bn_options": ["√50 − 5√2", "√18 ÷ √2", "(√3 + √12)/3", "√7 − 2√7"], "en_q": "8) Which of the following is an irrational number?", "en_options": ["√50 − 5√2", "√18 ÷ √2", "(√3 + √12)/3", "√7 − 2√7"], "answer": 2}, {"id": 9, "bn_q": "৯) 2√5(√5 − √2) এর মান কত?", "bn_options": ["10 − 4√10", "10 − 2√10", "5 − 2√10", "5√5 − 2√2"], "en_q": "9) What is the value of 2√5(√5 − √2)?", "en_options": ["10 − 4√10", "10 − 2√10", "5 − 2√10", "5√5 − 2√2"], "answer": 1}, {"id": 10, "bn_q": "১০) (√6 + √2)² − (√6 − √2)² এর মান কত?", "bn_options": ["৮√৩", "৪√৩", "১৬√৩", "২৪"], "en_q": "10) What is the value of (√6 + √2)² − (√6 − √2)²?", "en_options": ["8√3", "4√3", "16√3", "24"], "answer": 3}, {"id": 11, "bn_q": "১১) √(45) − √(20) + √(5) এর মান কত?", "bn_options": ["৩√৫", "২√৫", "৪√৫", "৫√৫"], "en_q": "11) What is the value of √45 − √20 + √5?", "en_options": ["3√5", "2√5", "4√5", "5√5"], "answer": 0}, {"id": 12, "bn_q": "১২) যদি √a = 2√3 এবং √b = √27 হয়, তবে √a + √b এর সরলতম মান কত?", "bn_options": ["৫√৩", "৩√৩", "৪√৩", "৬√৩"], "en_q": "12) If √a = 2√3 and √b = √27, what is the simplest value of √a + √b?", "en_options": ["5√3", "3√3", "4√3", "6√3"], "answer": 0}, {"id": 13, "bn_q": "১৩) √2(√8 − √18) এর মান কত?", "bn_options": ["−2√2", "−2√5", "−4", "২√২"], "en_q": "13) What is the value of √2(√8 − √18)?", "en_options": ["−2√2", "−2√5", "−4", "2√2"], "answer": 0}, {"id": 14, "bn_q": "১৪) (√3 + 1)(√3 − 1)(√3 + 1) এর মান কত?", "bn_options": ["২(√৩ + ১)", "২(√৩ − ১)", "৪", "২"], "en_q": "14) What is the value of (√3 + 1)(√3 − 1)(√3 + 1)?", "en_options": ["2(√3 + 1)", "2(√3 − 1)", "4", "2"], "answer": 0}, {"id": 15, "bn_q": "১৫) (√10 − √6)² এর মান কত?", "bn_options": ["১৬ − ১২√১৫", "৪ + ১২√১৫", "১৬ − ৪√৬০", "১৬ − ৪√১৫"], "en_q": "15) What is the value of (√10 − √6)²?", "en_options": ["16 − 12√15", "4 + 12√15", "16 − 4√60", "16 − 4√15"], "answer": 3}, {"id": 16, "bn_q": "১৬) কোনটি অবশ্যই মূলদ সংখ্যা?", "bn_options": ["√2 + √8", "√3 − √12", "√50 − 5√2", "√18 − 3√2"], "en_q": "16) Which of the following is definitely a rational number?", "en_options": ["√2 + √8", "√3 − √12", "√50 − 5√2", "√18 − 3√2"], "answer": 2}, {"id": 17, "bn_q": "১৭) যদি x = √2 + √3 হয়, তবে (x − 1/x) এর মান কী হবে?", "bn_options": ["১", "২", "৩", "−১"], "en_q": "17) If x = √2 + √3, then what is the value of (x − 1/x)?", "en_options": ["1", "2", "3", "−1"], "answer": 0}, {"id": 18, "bn_q": "১৮) √72 ÷ √2 + √18 এর মান কত?", "bn_options": ["৯√২", "৭√২", "৬√২", "৫√২"], "en_q": "18) What is the value of √72 ÷ √2 + √18?", "en_options": ["9√2", "7√2", "6√2", "5√2"], "answer": 1}, {"id": 19, "bn_q": "১৯) যদি √(a) − √(b) = 1 এবং a = 9 হয়, তবে b-এর মান কত?", "bn_options": ["৪", "৫", "৬", "৭"], "en_q": "19) If √a − √b = 1 and a = 9, what is the value of b?", "en_options": ["4", "5", "6", "7"], "answer": 0}, {"id": 20, "bn_q": "২০) √3(√27 − √12 + √3) এর মান কত?", "bn_options": ["৯", "৩√৩", "৬√৩", "৩"], "en_q": "20) What is the value of √3(√27 − √12 + √3)?", "en_options": ["9", "3√3", "6√3", "3"], "answer": 0}];
+
+// negative marking toggle
+const NEGATIVE_MARKING = true;
+const NEGATIVE_PER_WRONG = 0.25;
+
+let shuffled = [];
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuizzes() {
+  shuffled = shuffleArray(questions);
+  const bnContainer = document.getElementById('quiz-bn');
+  const enContainer = document.getElementById('quiz-en');
+  bnContainer.innerHTML = '';
+  enContainer.innerHTML = '';
+
+  shuffled.forEach((q, idx) => {
+    // Bangla
+    const bnDiv = document.createElement('div');
+    bnDiv.className = 'question';
+    const bnTitle = document.createElement('div');
+    bnTitle.className = 'q-title';
+    bnTitle.textContent = q.bn_q;
+    bnDiv.appendChild(bnTitle);
+    const bnOptDiv = document.createElement('div');
+    bnOptDiv.className = 'options';
+    q.bn_options.forEach((opt, i) => {
+      const lab = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'q' + idx;
+      inp.value = i;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(' ' + opt));
+      bnOptDiv.appendChild(lab);
+    });
+    bnDiv.appendChild(bnOptDiv);
+    bnContainer.appendChild(bnDiv);
+
+    // English
+    const enDiv = document.createElement('div');
+    enDiv.className = 'question';
+    const enTitle = document.createElement('div');
+    enTitle.className = 'q-title';
+    enTitle.textContent = q.en_q;
+    enDiv.appendChild(enTitle);
+    const enOptDiv = document.createElement('div');
+    enOptDiv.className = 'options';
+    q.en_options.forEach((opt, i) => {
+      const lab = document.createElement('label');
+      const inp = document.createElement('input');
+      inp.type = 'radio';
+      inp.name = 'q' + idx;
+      inp.value = i;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(' ' + opt));
+      enOptDiv.appendChild(lab);
+    });
+    enDiv.appendChild(enOptDiv);
+    enContainer.appendChild(enDiv);
+  });
+}
+
+function showTab(tab) {
+  document.getElementById('bangla').classList.remove('active');
+  document.getElementById('english').classList.remove('active');
+  document.getElementById('btn-bn').classList.remove('active');
+  document.getElementById('btn-en').classList.remove('active');
+  if (tab === 'bangla') {
+    document.getElementById('bangla').classList.add('active');
+    document.getElementById('btn-bn').classList.add('active');
+  } else {
+    document.getElementById('english').classList.add('active');
+    document.getElementById('btn-en').classList.add('active');
+  }
+}
+
+function submitQuiz() {
+  const total = shuffled.length;
+  let correct = 0;
+  let wrong = 0;
+  // clear old classes
+  document.querySelectorAll('.options label').forEach(l => { l.classList.remove('correct', 'wrong'); });
+
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const selected = document.querySelector('input[name="' + name + '"]:checked');
+    if (selected) {
+      const val = parseInt(selected.value);
+      const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+
+      if (val === q.answer) {
+        correct++;
+        allInputs.forEach(inp => {
+          if (parseInt(inp.value) === val) inp.parentElement.classList.add('correct');
+        });
+      } else {
+        wrong++;
+        allInputs.forEach(inp => {
+          if (parseInt(inp.value) === val) inp.parentElement.classList.add('wrong');
+          if (parseInt(inp.value) === q.answer) inp.parentElement.classList.add('correct');
+        });
+      }
+    }
+  });
+
+  let score = correct;
+  if (NEGATIVE_MARKING) {
+    score = correct - wrong * NEGATIVE_PER_WRONG;
+  }
+  const percent = (correct / total * 100).toFixed(2);
+
+  const res = document.getElementById('result');
+  res.style.display = 'block';
+  res.innerHTML = `Total Questions: ${total}<br>
+    Correct: ${correct}<br>
+    Wrong: ${wrong}<br>
+    Negative Marking: ${NEGATIVE_MARKING ? ('−' + (wrong*NEGATIVE_PER_WRONG).toFixed(2)) : '0'}<br>
+    Final Score: ${score.toFixed(2)}<br>
+    Percentage (based on correct answers): ${percent}%`;
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input[type=radio]').forEach(i => i.checked = false);
+  document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+  const res = document.getElementById('result');
+  res.style.display = 'none';
+  res.innerHTML = '';
+}
+
+function fillCorrect() {
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = document.querySelectorAll('input[name="' + name + '"]');
+    allInputs.forEach(inp => {
+      inp.checked = (parseInt(inp.value) === q.answer);
+    });
+  });
+}
+
+function fillWrong() {
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+    const wrongOpt = allInputs.find(inp => parseInt(inp.value) !== q.answer);
+    if (wrongOpt) wrongOpt.checked = true;
+  });
+}
+
+function selfTest() {
+  // randomly mark answers, then auto-submit
+  shuffled.forEach((q, idx) => {
+    const name = 'q' + idx;
+    const allInputs = Array.from(document.querySelectorAll('input[name="' + name + '"]'));
+    if (allInputs.length > 0) {
+      const rand = Math.floor(Math.random() * 4);
+      allInputs.forEach(inp => inp.checked = (parseInt(inp.value) === rand));
+    }
+  });
+  submitQuiz();
+}
+
+// Timer
+let timeRemaining = 30 * 60;
+const timerEl = document.getElementById('time');
+const timer = setInterval(() => {
+  timeRemaining--;
+  if (timeRemaining < 0) {
+    clearInterval(timer);
+    submitQuiz();
+    return;
+  }
+  const m = String(Math.floor(timeRemaining / 60)).padStart(2, '0');
+  
+  timerEl.textContent = m + ':' + String(timeRemaining % 60).padStart(2, '0');
+}, 1000);
+
+renderQuizzes();
+</script>
+</body>
+</html>

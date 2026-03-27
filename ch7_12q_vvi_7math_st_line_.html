@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Pro Math Quiz – Shahjahan Ali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Advanced Pro Bilingual Math Quiz (Bangla + English) with timer, autosave, scoring, and self-test tools." />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6fb;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b4f72, #21618c);
+      color: #fff;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .brand {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 16px auto 32px;
+      padding: 0 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      font-size: 0.85rem;
+    }
+
+    .pill label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccd1d9;
+      background: #fff;
+    }
+
+    .timer {
+      font-weight: 700;
+      color: #c0392b;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      margin: 6px 0;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .q-text.bn {
+      font-weight: 500;
+    }
+
+    .q-meta {
+      font-size: 0.78rem;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      margin-top: 4px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      transition: background 0.15s, transform 0.08s;
+      cursor: pointer;
+    }
+
+    .option-row input {
+      margin-top: 3px;
+    }
+
+    .option-label {
+      flex: 1;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .option-row:hover {
+      background: #f4f6ff;
+      transform: translateY(-1px);
+    }
+
+    .option-row.correct {
+      background: #1e8449;
+      color: #fff;
+    }
+
+    .option-row.wrong-selected {
+      background: #c0392b;
+      color: #fff;
+    }
+
+    .option-row.correct .bn,
+    .option-row.correct .en,
+    .option-row.wrong-selected .bn,
+    .option-row.wrong-selected .en {
+      color: inherit;
+    }
+
+    .dev-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .dev-tools button,
+    .actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+      white-space: nowrap;
+    }
+
+    .dev-tools button:hover,
+    .actions button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .btn-primary {
+      background: #21618c;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #21618c;
+      border: 1px solid #21618c;
+      box-shadow: none;
+    }
+
+    .btn-soft-danger {
+      background: #fdecea;
+      color: #c0392b;
+      border: 1px solid #fadbd8;
+    }
+
+    .btn-soft-success {
+      background: #e8f8f5;
+      color: #148f77;
+      border: 1px solid #d1f2eb;
+    }
+
+    .btn-soft-warning {
+      background: #fef5e7;
+      color: #b9770e;
+      border: 1px solid #fdebd0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .result-panel {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fdfefe;
+      border: 1px solid #d6eaf8;
+      font-size: 0.9rem;
+    }
+
+    .result-panel h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+
+    .result-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-success { background: #e8f8f5; color: #148f77; }
+    .badge-danger { background: #fdecea; color: #c0392b; }
+    .badge-info { background: #ebf5fb; color: #1b4f72; }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #777;
+      padding: 10px 0 16px;
+    }
+
+    footer span {
+      display: block;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .top-bar, .dev-tools, .actions { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ddd; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced Pro Bilingual Math Quiz</h1>
+    <p>Chapter 7: Simple Linear Equations &nbsp; | &nbsp; Chapter 8: Parallel Straight Lines</p>
+    <div class="brand">Branding: Shahjahan Ali</div>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div class="pill">
+        <label for="languageMode">Language</label>
+        <select id="languageMode">
+          <option value="both">Bangla + English</option>
+          <option value="bn">Bangla Only</option>
+          <option value="en">English Only</option>
+        </select>
+      </div>
+
+      <div class="pill">
+        <span>⏱ Timer:</span>
+        <span class="timer" id="timerDisplay">20:00</span>
+      </div>
+
+      <div class="pill">
+        <span>💾 Status:</span>
+        <span id="saveStatus">Autosave ready</span>
+      </div>
+    </div>
+
+    <section id="quizContainer"></section>
+
+    <section class="card">
+      <div class="card-title">Self-Test &amp; Dev Tools</div>
+      <div class="card-sub">Use these tools while designing or practising. In exam mode, simply ignore them.</div>
+      <div class="dev-tools">
+        <button id="btnSelfTest" class="btn-soft-info">Run Self-Test</button>
+        <button id="btnFillCorrect" class="btn-soft-success">Fill All Correct</button>
+        <button id="btnFillWrong" class="btn-soft-warning">Fill All Wrong</button>
+        <button id="btnClearAll" class="btn-soft-danger">Clear All</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Submit &amp; Score</div>
+      <div class="card-sub">After selecting all answers, click on <strong>Evaluate Now</strong>.</div>
+      <div class="actions">
+        <button id="btnEvaluate" class="btn-primary">✅ Evaluate Now</button>
+        <button id="btnPrint" class="btn-outline">🖨 Print Result</button>
+      </div>
+      <div id="resultPanel" class="result-panel hidden">
+        <h3>Result Summary</h3>
+        <div class="result-stats">
+          <span id="statScore" class="badge badge-success"></span>
+          <span id="statCorrect" class="badge badge-success"></span>
+          <span id="statWrong" class="badge badge-danger"></span>
+          <span id="statUnanswered" class="badge badge-info"></span>
+          <span id="statPercent" class="badge badge-info"></span>
+        </div>
+        <p id="feedbackText" style="margin-top:8px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Offline-capable single-file quiz | Auto-save in this browser only</span>
+    <span>Developed for educational use | © 2025 Shahjahan Ali</span>
+  </footer>
+
+  <script>
+    // ---------- DATA MODEL ----------
+    const QUESTIONS = [
+      {
+        id: "Q1",
+        chapter: "7",
+        type: "Knowledge",
+        topic: "Simple Linear Equation",
+        bn: "সমাধান কর: 2x + 5 = 15",
+        en: "Solve: 2x + 5 = 15",
+        options: [
+          { key: "A", bn: "৪", en: "4" },
+          { key: "B", bn: "৫", en: "5" },
+          { key: "C", bn: "৬", en: "6" },
+          { key: "D", bn: "৭", en: "7" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q2",
+        chapter: "7",
+        type: "Knowledge",
+        topic: "Simple Linear Equation",
+        bn: "সমাধান কর: 3x − 7 = 11",
+        en: "Solve: 3x − 7 = 11",
+        options: [
+          { key: "A", bn: "৫", en: "5" },
+          { key: "B", bn: "৬", en: "6" },
+          { key: "C", bn: "৭", en: "7" },
+          { key: "D", bn: "৮", en: "8" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q3",
+        chapter: "7",
+        type: "Understanding",
+        topic: "Simple Linear Equation (fraction)",
+        bn: "সমাধান কর: (2x − 3)/5 = 7",
+        en: "Solve: (2x − 3)/5 = 7",
+        options: [
+          { key: "A", bn: "১৬", en: "16" },
+          { key: "B", bn: "১৮", en: "18" },
+          { key: "C", bn: "১৯", en: "19" },
+          { key: "D", bn: "২০", en: "20" }
+        ],
+        correct: "C"
+      },
+      {
+        id: "Q4",
+        chapter: "7",
+        type: "Understanding",
+        topic: "Simple Linear Equation",
+        bn: "সমাধান কর: 4x + 9 = 2x + 15",
+        en: "Solve: 4x + 9 = 2x + 15",
+        options: [
+          { key: "A", bn: "২", en: "2" },
+          { key: "B", bn: "৩", en: "3" },
+          { key: "C", bn: "৪", en: "4" },
+          { key: "D", bn: "৫", en: "5" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q5",
+        chapter: "7",
+        type: "Application",
+        topic: "Bracket Equation",
+        bn: "সমাধান কর: 5(x − 2) = 3(x + 4)",
+        en: "Solve: 5(x − 2) = 3(x + 4)",
+        options: [
+          { key: "A", bn: "২", en: "2" },
+          { key: "B", bn: "৩", en: "3" },
+          { key: "C", bn: "৪", en: "4" },
+          { key: "D", bn: "১১", en: "11" }
+        ],
+        correct: "D"
+      },
+      {
+        id: "Q6",
+        chapter: "8",
+        type: "Knowledge",
+        topic: "Parallel Lines",
+        bn: "যদি দুটি সমান্তরাল রেখা একটি ছেদক দ্বারা ছেদিত হয় তবে সমকোণজোড়ার মান কেমন হয়?",
+        en: "When two parallel lines are cut by a transversal, how are corresponding angles related?",
+        options: [
+          { key: "A", bn: "সমান", en: "Equal" },
+          { key: "B", bn: "সম্পূরক", en: "Supplementary" },
+          { key: "C", bn: "বিপরীত", en: "Opposite" },
+          { key: "D", bn: "নির্ণেয় নয়", en: "Not determinable" }
+        ],
+        correct: "A"
+      },
+      {
+        id: "Q7",
+        chapter: "8",
+        type: "Knowledge",
+        topic: "Parallel Lines",
+        bn: "দুটি সমান্তরাল রেখা ছেদক দ্বারা ছেদিত হলে অন্তর্বর্তী কোণ দুটি কী হয়?",
+        en: "When two parallel lines are cut by a transversal, how are alternate interior angles related?",
+        options: [
+          { key: "A", bn: "সমান", en: "Equal" },
+          { key: "B", bn: "সম্পূরক", en: "Supplementary" },
+          { key: "C", bn: "বিপরীত", en: "Opposite" },
+          { key: "D", bn: "সর্বদা ৯০°", en: "Always 90°" }
+        ],
+        correct: "A"
+      },
+      {
+        id: "Q8",
+        chapter: "8",
+        type: "Understanding",
+        topic: "Parallel Lines",
+        bn: "একই পাশে অন্তর্বর্তী কোণদ্বয়ের সমষ্টি কত?",
+        en: "What is the sum of interior angles on the same side of a transversal (co-interior angles)?",
+        options: [
+          { key: "A", bn: "৯০°", en: "90°" },
+          { key: "B", bn: "১৮০°", en: "180°" },
+          { key: "C", bn: "২৭০°", en: "270°" },
+          { key: "D", bn: "নির্ণেয় নয়", en: "Not determinable" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q9",
+        chapter: "8",
+        type: "Application",
+        topic: "Parallel Lines",
+        bn: "AB ∥ CD এবং PQ ছেদক হলে ∠APQ = 70°। ∠PQD এর মান কত?",
+        en: "If AB ∥ CD and PQ is a transversal, ∠APQ = 70°. What is ∠PQD?",
+        options: [
+          { key: "A", bn: "৭০°", en: "70°" },
+          { key: "B", bn: "১১০°", en: "110°" },
+          { key: "C", bn: "৫০°", en: "50°" },
+          { key: "D", bn: "৯০°", en: "90°" }
+        ],
+        correct: "A"
+      },
+      {
+        id: "Q10",
+        chapter: "7",
+        type: "Knowledge",
+        topic: "Simple Linear Equation",
+        bn: "(x + 1)/2 = 7 হলে x-এর মান কত?",
+        en: "If (x + 1)/2 = 7, what is the value of x?",
+        options: [
+          { key: "A", bn: "১২", en: "12" },
+          { key: "B", bn: "১৩", en: "13" },
+          { key: "C", bn: "১৪", en: "14" },
+          { key: "D", bn: "১৫", en: "15" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q11",
+        chapter: "7",
+        type: "Understanding",
+        topic: "Simple Linear Equation",
+        bn: "2x + 3 = x + 7 হলে x-এর মান কত?",
+        en: "If 2x + 3 = x + 7, what is the value of x?",
+        options: [
+          { key: "A", bn: "৩", en: "3" },
+          { key: "B", bn: "৪", en: "4" },
+          { key: "C", bn: "৫", en: "5" },
+          { key: "D", bn: "৬", en: "6" }
+        ],
+        correct: "B"
+      },
+      {
+        id: "Q12",
+        chapter: "7",
+        type: "Application",
+        topic: "Word-style Equation",
+        bn: "একটি সংখ্যার তিনগুণের সাথে ২ যোগ করলে ১১ হয়। সংখ্যাটি কত?",
+        en: "Three times a number plus 2 is 11. What is the number?",
+        options: [
+          { key: "A", bn: "২", en: "2" },
+          { key: "B", bn: "৩", en: "3" },
+          { key: "C", bn: "৪", en: "4" },
+          { key: "D", bn: "৫", en: "5" }
+        ],
+        correct: "B"
+      }
+    ];
+
+    const STORAGE_KEY = "advanced_pro_quiz_shahjahan_ali_v1";
+    let answers = {}; // { Q1: "A", ... }
+    let evaluated = false;
+    let timerSeconds = 20 * 60; // 20 minutes
+
+    // ---------- UTIL ----------
+    function $(sel) { return document.querySelector(sel); }
+    function $all(sel) { return Array.from(document.querySelectorAll(sel)); }
+
+    function loadSavedAnswers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          answers = data;
+        }
+      } catch (e) {
+        console.warn("Could not load saved answers", e);
+      }
+    }
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+        const el = $("#saveStatus");
+        if (el) {
+          el.textContent = "Saved";
+          setTimeout(() => {
+            el.textContent = "Autosave ready";
+          }, 1200);
+        }
+      } catch (e) {
+        console.warn("Could not save answers", e);
+      }
+    }
+
+    // ---------- RENDER ----------
+    function renderQuiz() {
+      const container = $("#quizContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.qid = q.id;
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = `Q${index + 1}. (${q.type})`;
+        card.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.textContent = `Chapter ${q.chapter} • Topic: ${q.topic}`;
+        card.appendChild(meta);
+
+        const textBn = document.createElement("div");
+        textBn.className = "q-text bn";
+        textBn.textContent = q.bn;
+        card.appendChild(textBn);
+
+        const textEn = document.createElement("div");
+        textEn.className = "q-text en";
+        textEn.textContent = q.en;
+        card.appendChild(textEn);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        q.options.forEach(opt => {
+          const row = document.createElement("label");
+          row.className = "option-row";
+          row.dataset.optKey = opt.key;
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = q.id;
+          input.value = opt.key;
+
+          if (answers[q.id] === opt.key) {
+            input.checked = true;
+          }
+
+          input.addEventListener("change", () => {
+            answers[q.id] = opt.key;
+            saveAnswers();
+          });
+
+          const spanLabel = document.createElement("div");
+          spanLabel.className = "option-label";
+          spanLabel.innerHTML = `
+            <span class="badge badge-info" style="margin-right:4px;">${opt.key}</span>
+            <span class="bn">${opt.bn}</span>
+            <span class="en" style="margin-left:4px;">(${opt.en})</span>
+          `;
+
+          row.appendChild(input);
+          row.appendChild(spanLabel);
+          optsDiv.appendChild(row);
+        });
+
+        card.appendChild(optsDiv);
+        container.appendChild(card);
+      });
+
+      applyLanguageMode();
+    }
+
+    function applyLanguageMode() {
+      const mode = $("#languageMode").value;
+      const bnEls = $all(".bn");
+      const enEls = $all(".en");
+
+      if (mode === "both") {
+        bnEls.forEach(el => el.classList.remove("hidden"));
+        enEls.forEach(el => el.classList.remove("hidden"));
+      } else if (mode === "bn") {
+        bnEls.forEach(el => el.classList.remove("hidden"));
+        enEls.forEach(el => el.classList.add("hidden"));
+      } else if (mode === "en") {
+        bnEls.forEach(el => el.classList.add("hidden"));
+        enEls.forEach(el => el.classList.remove("hidden"));
+      }
+    }
+
+    // ---------- TIMER ----------
+    function startTimer() {
+      const disp = $("#timerDisplay");
+      function tick() {
+        const min = Math.floor(timerSeconds / 60);
+        const sec = timerSeconds % 60;
+        disp.textContent = `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+        } else {
+          // Auto-evaluate when time is up
+          if (!evaluated) {
+            evaluateNow(true);
+          }
+          clearInterval(handle);
+          disp.textContent = "00:00";
+        }
+      }
+      tick();
+      const handle = setInterval(tick, 1000);
+    }
+
+    // ---------- EVALUATION ----------
+    function evaluateNow(fromTimer = false) {
+      evaluated = true;
+
+      // Clear previous highlight
+      $all(".option-row").forEach(row => {
+        row.classList.remove("correct", "wrong-selected");
+      });
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUESTIONS.forEach(q => {
+        const selected = answers[q.id];
+        if (!selected) {
+          unanswered++;
+        } else if (selected === q.correct) {
+          correct++;
+        } else {
+          wrong++;
+        }
+
+        // highlight
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const rows = Array.from(card.querySelectorAll(".option-row"));
+        rows.forEach(row => {
+          const key = row.dataset.optKey;
+          if (key === q.correct) {
+            row.classList.add("correct");
+          }
+          if (answers[q.id] && key === answers[q.id] && key !== q.correct) {
+            row.classList.add("wrong-selected");
+          }
+        });
+      });
+
+      const total = QUESTIONS.length;
+      const percent = total ? Math.round((correct / total) * 100) : 0;
+
+      $("#statScore").textContent = `Score: ${correct}/${total}`;
+      $("#statCorrect").textContent = `Correct: ${correct}`;
+      $("#statWrong").textContent = `Wrong: ${wrong}`;
+      $("#statUnanswered").textContent = `Unanswered: ${unanswered}`;
+      $("#statPercent").textContent = `Percent: ${percent}%`;
+
+      let fb = "";
+      if (percent === 100) fb = "Excellent! Perfect score. Keep it up.";
+      else if (percent >= 80) fb = "Very good! A bit more practice will make it perfect.";
+      else if (percent >= 60) fb = "Good. Revise the mistakes carefully.";
+      else fb = "Needs more practice. Revisit the chapter and try again.";
+
+      if (fromTimer) {
+        fb += " (Auto-submitted due to time up.)";
+      }
+
+      $("#feedbackText").textContent = fb;
+      $("#resultPanel").classList.remove("hidden");
+    }
+
+    // ---------- DEV TOOLS ----------
+    function runSelfTest() {
+      let ok = true;
+      let msg = "";
+
+      // unique IDs
+      const ids = QUESTIONS.map(q => q.id);
+      const uniqueIds = new Set(ids);
+      if (ids.length !== uniqueIds.size) {
+        ok = false;
+        msg += "- Duplicate question IDs found.\n";
+      }
+
+      // correct options sanity
+      QUESTIONS.forEach(q => {
+        const keys = q.options.map(o => o.key);
+        if (!keys.includes(q.correct)) {
+          ok = false;
+          msg += `- Question ${q.id} has invalid correct key "${q.correct}".\n`;
+        }
+      });
+
+      if (ok) {
+        alert("Self-Test Passed: All question IDs unique and correct options valid.");
+      } else {
+        alert("Self-Test Issues:\n" + msg);
+      }
+    }
+
+    function fillAllCorrect() {
+      QUESTIONS.forEach(q => {
+        answers[q.id] = q.correct;
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const input = card.querySelector(`input[type="radio"][value="${q.correct}"]`);
+        if (input) input.checked = true;
+      });
+      saveAnswers();
+    }
+
+    function fillAllWrong() {
+      QUESTIONS.forEach(q => {
+        const wrongOpt = q.options.find(o => o.key !== q.correct);
+        if (!wrongOpt) return;
+        answers[q.id] = wrongOpt.key;
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const input = card.querySelector(`input[type="radio"][value="${wrongOpt.key}"]`);
+        if (input) input.checked = true;
+      });
+      saveAnswers();
+    }
+
+    function clearAll() {
+      answers = {};
+      saveAnswers();
+      $all('input[type="radio"]').forEach(i => (i.checked = false));
+      $all(".option-row").forEach(row => {
+        row.classList.remove("correct", "wrong-selected");
+      });
+      $("#resultPanel").classList.add("hidden");
+      evaluated = false;
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedAnswers();
+      renderQuiz();
+      $("#languageMode").addEventListener("change", applyLanguageMode);
+      $("#btnEvaluate").addEventListener("click", () => evaluateNow(false));
+      $("#btnPrint").addEventListener("click", () => window.print());
+      $("#btnSelfTest").addEventListener("click", runSelfTest);
+      $("#btnFillCorrect").addEventListener("click", fillAllCorrect);
+      $("#btnFillWrong").addEventListener("click", fillAllWrong);
+      $("#btnClearAll").addEventListener("click", clearAll);
+
+      startTimer();
+    });
+  </script>
+</body>
+</html>

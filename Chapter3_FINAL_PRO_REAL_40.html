@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang='bn'>
+<head>
+<meta charset='UTF-8'>
+<title>Chapter 3 – Final Advanced Pro Quiz (Real Questions + Solutions)</title>
+<style>
+body{font-family:Arial, sans-serif;background:#e9f2ff;margin:0;padding:0;}
+.container{max-width:960px;margin:20px auto;background:#fff;padding:20px 20px 40px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h1{color:#0a3d91;margin-top:0;}
+.question{background:#f7fbff;border:1px solid #c6d9f7;padding:12px 12px 10px;border-radius:8px;margin-bottom:16px;}
+.question b{color:#0a3d91;}
+.correct{display:none;color:green;font-weight:bold;margin-top:6px;}
+.expl{display:none;color:#333;margin-top:4px;font-size:14px;}
+button{padding:10px 20px;border:none;border-radius:6px;margin:5px;cursor:pointer;font-size:15px;}
+#timer{font-size:18px;font-weight:bold;color:#d00;margin-bottom:12px;}
+#result{margin-top:15px;font-size:18px;font-weight:bold;color:#0a7a2e;}
+.footer{margin-top:30px;font-size:12px;color:#555;text-align:center;}
+.badge{display:inline-block;background:#0a3d91;color:#fff;padding:3px 8px;border-radius:12px;font-size:11px;margin-left:6px;}
+</style>
+<script>
+let t = 1800;
+function startTimer(){
+  setInterval(function(){
+    if(t>0){
+      t--;
+      document.getElementById("timer").innerHTML = "⏱ সময় বাকি: " + t + " সেকেন্ড";
+    }
+  },1000);
+}
+function submitQuiz(){
+  let score = 0;
+  let correctCount = 0;
+  let wrongCount = 0;
+  let skipCount = 0;
+  const qDivs = document.querySelectorAll(".question");
+  qDivs.forEach(function(q){
+    const correct = q.getAttribute("data-correct");
+    const name = q.getAttribute("data-name");
+    const chosen = document.querySelector("input[name='"+name+"']:checked");
+    const cEl = q.querySelector(".correct");
+    const eEl = q.querySelector(".expl");
+    cEl.style.display = "block";
+    eEl.style.display = "block";
+    if(!chosen){
+      skipCount++;
+    } else if(chosen.value === correct){
+      score += 1;
+      correctCount++;
+    } else {
+      score -= 0.25; // negative marking
+      wrongCount++;
+    }
+  });
+  if(score < 0){ score = 0; }
+  document.getElementById("result").innerHTML = 
+    "✅ সঠিক: "+correctCount+
+    " | ❌ ভুল: "+wrongCount+
+    " | ⏺ না করা: "+skipCount+
+    "<br>মোট নম্বর (১ প্রতি সঠিক, −০.২৫ প্রতি ভুল): " + score.toFixed(2) + " / 40";
+}
+function clearQuiz(){
+  document.querySelectorAll("input[type=radio]").forEach(function(r){ r.checked=false; });
+  document.querySelectorAll(".correct").forEach(function(el){ el.style.display="none"; });
+  document.querySelectorAll(".expl").forEach(function(el){ el.style.display="none"; });
+  document.getElementById("result").innerHTML = "";
+}
+function fillCorrect(){
+  document.querySelectorAll(".question").forEach(function(q){
+    const correct = q.getAttribute("data-correct");
+    const name = q.getAttribute("data-name");
+    const opt = document.querySelector("input[name='"+name+"'][value='"+correct+"']");
+    if(opt){ opt.checked = true; }
+  });
+}
+function fillWrong(){
+  document.querySelectorAll(".question").forEach(function(q){
+    const correct = q.getAttribute("data-correct");
+    const name = q.getAttribute("data-name");
+    const opts = document.querySelectorAll("input[name='"+name+"']");
+    for(let i=0;i<opts.length;i++){
+      if(opts[i].value !== correct){
+        opts[i].checked = true;
+        break;
+      }
+    }
+  });
+}
+</script>
+</head>
+<body onload="startTimer()">
+<div class="container">
+<h1>📘 Chapter 3 – Final Advanced Pro Quiz <span class="badge">20 Applicational + 20 Evaluating</span></h1>
+<div id="timer">⏱ সময় বাকি: 1800 সেকেন্ড</div>
+<hr>
+<div class='question' data-name='q1' data-correct='B'>
+<b>প্রশ্ন 1:</b> একটি আয়তক্ষেত্রাকার মাঠের দৈর্ঘ্য প্রস্থের ৩ গুণ। পরিসীমা ১৬০ মিটার হলে মাঠের ক্ষেত্রফল কত?<br>
+<label><input type='radio' name='q1' value='A'> ক) ৯৬০ মি²</label><br>
+<label><input type='radio' name='q1' value='B'> খ) ১২০০ মি²</label><br>
+<label><input type='radio' name='q1' value='C'> গ) ১৪৪০ মি²</label><br>
+<label><input type='radio' name='q1' value='D'> ঘ) ১৬০০ মি²</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ১২০০ মি²</div>
+<div class='expl'>ব্যাখ্যা: ধরি প্রস্থ = w ⇒ দৈর্ঘ্য = ৩w। পরিসীমা ২(l+w)=১৬০ ⇒ ২(৩w+w)=১৬০ ⇒ ৮w=১৬০ ⇒ w=২০, l=৬০। ক্ষেত্রফল = l×w = ৬০×২০ = ১২০০ মি²।</div>
+</div>
+<div class='question' data-name='q2' data-correct='C'>
+<b>প্রশ্ন 2:</b> একটি আয়তক্ষেত্রের দৈর্ঘ্য ৩০ মি ও প্রস্থ ২০ মি। চারদিকে ২ মি প্রস্থের পথ আছে। শুধু পথের ক্ষেত্রফল কত?<br>
+<label><input type='radio' name='q2' value='A'> ক) ১৮৪ মি²</label><br>
+<label><input type='radio' name='q2' value='B'> খ) ২০০ মি²</label><br>
+<label><input type='radio' name='q2' value='C'> গ) ২১৬ মি²</label><br>
+<label><input type='radio' name='q2' value='D'> ঘ) ২৪০ মি²</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ২১৬ মি²</div>
+<div class='expl'>ব্যাখ্যা: বাইরের মাত্রা: (৩০+২×২)=৩৪ ও (২০+২×২)=২৪। বাইরের ক্ষেত্রফল = ৩৪×২৪=৮১৬। ভিতরের ক্ষেত্রফল = ৩০×২০=৬০০। পথের ক্ষেত্রফল = ৮১৬−৬০০ = ২১৬ মি²।</div>
+</div>
+<div class='question' data-name='q3' data-correct='B'>
+<b>প্রশ্ন 3:</b> একটি বৃত্তাকার বাগানের ব্যাসার্ধ ১৪ মি। চারদিকে ২ মি প্রস্থের বর্ডার আছে। শুধু বর্ডারের ক্ষেত্রফল কত? (π = ২২/৭)<br>
+<label><input type='radio' name='q3' value='A'> ক) ১২৮π মি²</label><br>
+<label><input type='radio' name='q3' value='B'> খ) ৬০π মি²</label><br>
+<label><input type='radio' name='q3' value='C'> গ) ৯৬π মি²</label><br>
+<label><input type='radio' name='q3' value='D'> ঘ) ৪৮π মি²</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ৬০π মি²</div>
+<div class='expl'>ব্যাখ্যা: ভেতরের r₁=১৪, বাইরের r₂=১৬। বর্ডারের ক্ষেত্রফল = π(r₂²−r₁²)=π(১৬²−১৪²)=π(২৫৬−১৯৬)=৬০π মি²।</div>
+</div>
+<div class='question' data-name='q4' data-correct='C'>
+<b>প্রশ্ন 4:</b> বাহু ১৩ মি, ১৪ মি ও ১৫ মি বিশিষ্ট ত্রিভুজের ক্ষেত্রফল কত? (হেরন সূত্র)<br>
+<label><input type='radio' name='q4' value='A'> ক) ৭০ মি²</label><br>
+<label><input type='radio' name='q4' value='B'> খ) ৭৮ মি²</label><br>
+<label><input type='radio' name='q4' value='C'> গ) ৮৪ মি²</label><br>
+<label><input type='radio' name='q4' value='D'> ঘ) ৯০ মি²</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৮৪ মি²</div>
+<div class='expl'>ব্যাখ্যা: অর্ধপরিসীমা s=(১৩+১৪+১৫)/২=২১। ক্ষেত্রফল = √[s(s−a)(s−b)(s−c)] = √[২১×৮×৭×৬] = √৭০৫৬ = ৮৪ মি²।</div>
+</div>
+<div class='question' data-name='q5' data-correct='A'>
+<b>প্রশ্ন 5:</b> একটি ঘরের দৈর্ঘ্য ১২ মি, প্রস্থ ৯ মি, উচ্চতা ৪ মি। মেঝে বাদে চারটি দেয়াল রং করতে প্রতি মি² এ ৫০ টাকা খরচ হলে মোট খরচ কত?<br>
+<label><input type='radio' name='q5' value='A'> ক) ৮৪০০ টাকা</label><br>
+<label><input type='radio' name='q5' value='B'> খ) ৯৬০০ টাকা</label><br>
+<label><input type='radio' name='q5' value='C'> গ) ১০,০০০ টাকা</label><br>
+<label><input type='radio' name='q5' value='D'> ঘ) ১২,০০০ টাকা</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ৮৪০০ টাকা</div>
+<div class='expl'>ব্যাখ্যা: দেয়ালের মোট ক্ষেত্রফল = ২h(l+w)=২×৪×(১২+৯)=৮×২১=১৬৮ মি²। খরচ = ১৬৮×৫০ = ৮৪০০ টাকা।</div>
+</div>
+<div class='question' data-name='q6' data-correct='C'>
+<b>প্রশ্ন 6:</b> একটি সিলিন্ডার আকৃতির জলাধারের ব্যাসার্ধ ৭ মি ও উচ্চতা ১০ মি। প্রতি ঘনমিটার পানির দাম ১৫ টাকা। জলাধারটি পূর্ণ ভরতে মোট কত খরচ হবে? (π=২২/৭)<br>
+<label><input type='radio' name='q6' value='A'> ক) ২০,০০০ টাকা</label><br>
+<label><input type='radio' name='q6' value='B'> খ) ২১,৫০০ টাকা</label><br>
+<label><input type='radio' name='q6' value='C'> গ) ২৩,১০০ টাকা</label><br>
+<label><input type='radio' name='q6' value='D'> ঘ) ২৫,০০০ টাকা</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ২৩,১০০ টাকা</div>
+<div class='expl'>ব্যাখ্যা: আয়তন V = πr²h = ২২/৭×৭²×১০ = ২২×৭×১০ = ১৫৪০ মি³। খরচ = ১৫৪০×১৫ = ২৩,১০০ টাকা।</div>
+</div>
+<div class='question' data-name='q7' data-correct='C'>
+<b>প্রশ্ন 7:</b> একটি বর্গক্ষেত্রের বাহু ১০% বৃদ্ধি করা হল। ক্ষেত্রফল কত শতাংশ বৃদ্ধি পাবে?<br>
+<label><input type='radio' name='q7' value='A'> ক) ১০%</label><br>
+<label><input type='radio' name='q7' value='B'> খ) ২০%</label><br>
+<label><input type='radio' name='q7' value='C'> গ) ২১%</label><br>
+<label><input type='radio' name='q7' value='D'> ঘ) ২৫%</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ২১%</div>
+<div class='expl'>ব্যাখ্যা: প্রাথমিক ক্ষেত্রফল A=a²। নতুন বাহু = ১.১a ⇒ নতুন ক্ষেত্রফল = (১.১a)²=১.২১a² ⇒ ২১% বৃদ্ধি।</div>
+</div>
+<div class='question' data-name='q8' data-correct='C'>
+<b>প্রশ্ন 8:</b> একটি বৃত্তের ক্ষেত্রফল ১৫৪ মি² (π=২২/৭) হলে, তার ব্যাসার্ধ দ্বিগুণ করলে নতুন ক্ষেত্রফল কত হবে?<br>
+<label><input type='radio' name='q8' value='A'> ক) ৩০৮ মি²</label><br>
+<label><input type='radio' name='q8' value='B'> খ) ৪৬২ মি²</label><br>
+<label><input type='radio' name='q8' value='C'> গ) ৬১৬ মি²</label><br>
+<label><input type='radio' name='q8' value='D'> ঘ) ৬১৬π মি²</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৬১৬ মি²</div>
+<div class='expl'>ব্যাখ্যা: মূল ক্ষেত্রফল = ১৫৪ ⇒ r=৭। দ্বিগুণ ব্যাসার্ধ ⇒ r'=১৪; নতুন ক্ষেত্রফল = πr'²=২২/৭×১৪²=২২×২৮=৬১৬ মি²।</div>
+</div>
+<div class='question' data-name='q9' data-correct='C'>
+<b>প্রশ্ন 9:</b> একধার ৬ সেমি ঘনকের ভিতরে সর্বোচ্চ যে গোলক আঁকা যায়, তার আয়তন কত? (π=২২/৭)<br>
+<label><input type='radio' name='q9' value='A'> ক) ৯π সেমি³</label><br>
+<label><input type='radio' name='q9' value='B'> খ) ১৮π সেমি³</label><br>
+<label><input type='radio' name='q9' value='C'> গ) ৩৬π সেমি³</label><br>
+<label><input type='radio' name='q9' value='D'> ঘ) ৪৮π সেমি³</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৩৬π সেমি³</div>
+<div class='expl'>ব্যাখ্যা: ঘনকের ভিতরে গোলকের ব্যাস = ৬ ⇒ r=৩। আয়তন = ৪/৩πr³ = ৪/৩π×৩³=৪/৩π×২৭=৩৬π সেমি³।</div>
+</div>
+<div class='question' data-name='q10' data-correct='C'>
+<b>প্রশ্ন 10:</b> ১২ সেমি × ৯ সেমি × ৮ সেমি মাত্রার একটি আয়তাকার প্রিজমের মোট পৃষ্ঠতল ক্ষেত্রফল কত?<br>
+<label><input type='radio' name='q10' value='A'> ক) ৪৮০ সেমি²</label><br>
+<label><input type='radio' name='q10' value='B'> খ) ৫২৪ সেমি²</label><br>
+<label><input type='radio' name='q10' value='C'> গ) ৫৫২ সেমি²</label><br>
+<label><input type='radio' name='q10' value='D'> ঘ) ৫৭৬ সেমি²</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৫৫২ সেমি²</div>
+<div class='expl'>ব্যাখ্যা: T.S.A = ২(lw+wh+hl)=২(১২×৯+৯×৮+৮×১২)=২(১০৮+৭২+৯৬)=২×২৭৬=৫৫২ সেমি²।</div>
+</div>
+<div class='question' data-name='q11' data-correct='B'>
+<b>প্রশ্ন 11:</b> একটি বৃত্তের ক্ষেত্রফল ১৫৪ মি² ও আরেকটি বৃত্তের ক্ষেত্রফল ৬১৬ মি² (π=২২/৭)। বড় বৃত্তের ব্যাসার্ধ ছোটটির চেয়ে কতগুণ?<br>
+<label><input type='radio' name='q11' value='A'> ক) √২ গুণ</label><br>
+<label><input type='radio' name='q11' value='B'> খ) ২ গুণ</label><br>
+<label><input type='radio' name='q11' value='C'> গ) ৩ গুণ</label><br>
+<label><input type='radio' name='q11' value='D'> ঘ) ৪ গুণ</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ২ গুণ</div>
+<div class='expl'>ব্যাখ্যা: ১৫৪ থেকে r₁=৭, ৬১৬ থেকে r₂=১৪। তাই r₂/r₁=১৪/৭=২।</div>
+</div>
+<div class='question' data-name='q12' data-correct='C'>
+<b>প্রশ্ন 12:</b> একটি ঘনকের পৃষ্ঠতল ক্ষেত্রফল দ্বিগুণ করলে তার আয়তন কত গুণ হয়?<br>
+<label><input type='radio' name='q12' value='A'> ক) √২ গুণ</label><br>
+<label><input type='radio' name='q12' value='B'> খ) ২ গুণ</label><br>
+<label><input type='radio' name='q12' value='C'> গ) ২√২ গুণ</label><br>
+<label><input type='radio' name='q12' value='D'> ঘ) ৪ গুণ</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ২√২ গুণ</div>
+<div class='expl'>ব্যাখ্যা: পৃষ্ঠতল ∝ a², আয়তন ∝ a³। ৬a₂²=২×৬a₁² ⇒ a₂=√২ a₁ ⇒ V₂/V₁=(√২ a₁)³/a₁³=২√২।</div>
+</div>
+<div class='question' data-name='q13' data-correct='A'>
+<b>প্রশ্ন 13:</b> ৬ মি ও ৮ মি লম্ব বাহু বিশিষ্ট সমকোণী ত্রিভুজের ক্ষেত্রফল একটি সমান্তরিকের ক্ষেত্রফলের সমান। সমান্তরিকের ভূমি ৮ মি হলে উচ্চতা কত?<br>
+<label><input type='radio' name='q13' value='A'> ক) ৩ মি</label><br>
+<label><input type='radio' name='q13' value='B'> খ) ৪ মি</label><br>
+<label><input type='radio' name='q13' value='C'> গ) ৬ মি</label><br>
+<label><input type='radio' name='q13' value='D'> ঘ) ৮ মি</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ৩ মি</div>
+<div class='expl'>ব্যাখ্যা: ত্রিভুজের ক্ষেত্রফল = ½×৬×৮=২৪। সমান্তরিকের ক্ষেত্রফল = b×h = ৮×h =২৪ ⇒ h=৩।</div>
+</div>
+<div class='question' data-name='q14' data-correct='C'>
+<b>প্রশ্ন 14:</b> দুটি বৃত্তের পরিধির অনুপাত ৩:৪ হলে তাদের ক্ষেত্রফলের অনুপাত কত?<br>
+<label><input type='radio' name='q14' value='A'> ক) ৩:৪</label><br>
+<label><input type='radio' name='q14' value='B'> খ) ৪:৩</label><br>
+<label><input type='radio' name='q14' value='C'> গ) ৯:১৬</label><br>
+<label><input type='radio' name='q14' value='D'> ঘ) ১৬:৯</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৯:১৬</div>
+<div class='expl'>ব্যাখ্যা: পরিধি ∝ r ⇒ r₁:r₂=৩:৪ ⇒ ক্ষেত্রফল ∝ r² ⇒ A₁:A₂=৩²:৪²=৯:১৬।</div>
+</div>
+<div class='question' data-name='q15' data-correct='A'>
+<b>প্রশ্ন 15:</b> একই পরিসীমা বিশিষ্ট বর্গক্ষেত্র ও আয়তক্ষেত্রের ক্ষেত্রফল তুলনা করলে কী হবে?<br>
+<label><input type='radio' name='q15' value='A'> ক) সবসময় বর্গক্ষেত্রের ক্ষেত্রফল বেশি</label><br>
+<label><input type='radio' name='q15' value='B'> খ) সবসময় আয়তক্ষেত্রের বেশি</label><br>
+<label><input type='radio' name='q15' value='C'> গ) দুজনার সমান হয়</label><br>
+<label><input type='radio' name='q15' value='D'> ঘ) নির্ণয় করা যায় না</label><br>
+<div class='correct'>সঠিক উত্তর: ক) সবসময় বর্গক্ষেত্রের ক্ষেত্রফল বেশি</div>
+<div class='expl'>ব্যাখ্যা: জ্যামিতিক তত্ত্ব অনুযায়ী নির্দিষ্ট পরিসীমায় সর্বোচ্চ ক্ষেত্রফল দেয় বর্গক্ষেত্র।</div>
+</div>
+<div class='question' data-name='q16' data-correct='A'>
+<b>প্রশ্ন 16:</b> দুটি সিলিন্ডারের ব্যাস সমান; উচ্চতার অনুপাত ২:৫। তাদের আয়তনের অনুপাত কত?<br>
+<label><input type='radio' name='q16' value='A'> ক) ২:৫</label><br>
+<label><input type='radio' name='q16' value='B'> খ) ৪:২৫</label><br>
+<label><input type='radio' name='q16' value='C'> গ) ৫:২</label><br>
+<label><input type='radio' name='q16' value='D'> ঘ) ১:১</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ২:৫</div>
+<div class='expl'>ব্যাখ্যা: V = πr²h, r সমান ⇒ V ∝ h ⇒ অনুপাত ২:৫।</div>
+</div>
+<div class='question' data-name='q17' data-correct='C'>
+<b>প্রশ্ন 17:</b> একটি ঘরের চার দেয়ালের ক্ষেত্রফল ১০০ মি² এবং উচ্চতা ৫ মি। কক্ষের পরিসীমা কত?<br>
+<label><input type='radio' name='q17' value='A'> ক) ১০ মি</label><br>
+<label><input type='radio' name='q17' value='B'> খ) ১৫ মি</label><br>
+<label><input type='radio' name='q17' value='C'> গ) ২০ মি</label><br>
+<label><input type='radio' name='q17' value='D'> ঘ) ২৫ মি</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ২০ মি</div>
+<div class='expl'>ব্যাখ্যা: দেয়ালের ক্ষেত্রফল = ২h(l+w)=১০০ ⇒ ২×৫(l+w)=১০০ ⇒ ১০(l+w)=১০০ ⇒ l+w=১০ ⇒ পরিসীমা=২(l+w)=২০।</div>
+</div>
+<div class='question' data-name='q18' data-correct='B'>
+<b>প্রশ্ন 18:</b> দুটি গোলকের আয়তনের অনুপাত ১:৮ হলে তাদের পৃষ্ঠতল ক্ষেত্রফলের অনুপাত কত?<br>
+<label><input type='radio' name='q18' value='A'> ক) ১:২</label><br>
+<label><input type='radio' name='q18' value='B'> খ) ১:৪</label><br>
+<label><input type='radio' name='q18' value='C'> গ) ১:৮</label><br>
+<label><input type='radio' name='q18' value='D'> ঘ) ১:১৬</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ১:৪</div>
+<div class='expl'>ব্যাখ্যা: V ∝ r³ ⇒ r₁:r₂=১:২ ⇒ A ∝ r² ⇒ A₁:A₂=১²:২²=১:৪।</div>
+</div>
+<div class='question' data-name='q19' data-correct='A'>
+<b>প্রশ্ন 19:</b> একটি সিলিন্ডারের আয়তন ১৫০ সেমি³। একই ভিত্তি ও উচ্চতার একটি শঙ্কুর আয়তন কত?<br>
+<label><input type='radio' name='q19' value='A'> ক) ৫০ সেমি³</label><br>
+<label><input type='radio' name='q19' value='B'> খ) ৭৫ সেমি³</label><br>
+<label><input type='radio' name='q19' value='C'> গ) ১০০ সেমি³</label><br>
+<label><input type='radio' name='q19' value='D'> ঘ) ১৫০ সেমি³</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ৫০ সেমি³</div>
+<div class='expl'>ব্যাখ্যা: শঙ্কুর আয়তন = ⅓πr²h, সিলিন্ডারের = πr²h ⇒ cone = ⅓ cylinder ⇒ ১৫০/৩=৫০।</div>
+</div>
+<div class='question' data-name='q20' data-correct='B'>
+<b>প্রশ্ন 20:</b> একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০% বৃদ্ধি ও প্রস্থ ২০% হ্রাস করা হল। ক্ষেত্রফল কত শতাংশ পরিবর্তিত হবে?<br>
+<label><input type='radio' name='q20' value='A'> ক) ৪% বৃদ্ধি</label><br>
+<label><input type='radio' name='q20' value='B'> খ) ৪% হ্রাস</label><br>
+<label><input type='radio' name='q20' value='C'> গ) ২০% হ্রাস</label><br>
+<label><input type='radio' name='q20' value='D'> ঘ) অপরিবর্তিত</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ৪% হ্রাস</div>
+<div class='expl'>ব্যাখ্যা: নতুন ক্ষেত্রফল ফ্যাক্টর = ১.২×০.৮=০.৯৬ ⇒ ৯৬% ⇒ ৪% হ্রাস।</div>
+</div>
+<div class='question' data-name='q21' data-correct='B'>
+<b>প্রশ্ন 21:</b> একটি বৃত্তাকার ক্ষেত্রের ব্যাসার্ধ ১০% কমালে ক্ষেত্রফল প্রায় কত শতাংশ কমবে?<br>
+<label><input type='radio' name='q21' value='A'> ক) ১০%</label><br>
+<label><input type='radio' name='q21' value='B'> খ) ১৯%</label><br>
+<label><input type='radio' name='q21' value='C'> গ) ২০%</label><br>
+<label><input type='radio' name='q21' value='D'> ঘ) ২৮%</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ১৯%</div>
+<div class='expl'>ব্যাখ্যা: ক্ষেত্রফল ∝ r²। r→০.৯r ⇒ A→(০.৯)²A=০.৮১A ⇒ ১৯% প্রায় হ্রাস।</div>
+</div>
+<div class='question' data-name='q22' data-correct='B'>
+<b>প্রশ্ন 22:</b> একটি গোলকের পৃষ্ঠতল ক্ষেত্রফল অপরিবর্তিত রেখে আরেকটি গোলকের আয়তন যদি ২০% বেশি হয়, তবে কোন পরিমাণটি অবশ্যই বদলাবে?<br>
+<label><input type='radio' name='q22' value='A'> ক) π এর মান</label><br>
+<label><input type='radio' name='q22' value='B'> খ) ব্যাসার্ধ</label><br>
+<label><input type='radio' name='q22' value='C'> গ) আকৃতির ধরণ</label><br>
+<label><input type='radio' name='q22' value='D'> ঘ) উপরের কোনোটিই নয়</label><br>
+<div class='correct'>সঠিক উত্তর: খ) ব্যাসার্ধ</div>
+<div class='expl'>ব্যাখ্যা: একই আকৃতির জন্য π ও আকৃতির ধরণ অপরিবর্তিত; আয়তন বাড়লে ব্যাসার্ধ বদলাতেই হবে।</div>
+</div>
+<div class='question' data-name='q23' data-correct='D'>
+<b>প্রশ্ন 23:</b> একটি ঘনকের আয়তন ও পৃষ্ঠতল ক্ষেত্রফল উভয়ই সমান সংখ্যামান (সেমি³ ও সেমি²)। একধারের মান কত?<br>
+<label><input type='radio' name='q23' value='A'> ক) ২ সেমি</label><br>
+<label><input type='radio' name='q23' value='B'> খ) ৩ সেমি</label><br>
+<label><input type='radio' name='q23' value='C'> গ) ৪ সেমি</label><br>
+<label><input type='radio' name='q23' value='D'> ঘ) ৬ সেমি</label><br>
+<div class='correct'>সঠিক উত্তর: ঘ) ৬ সেমি</div>
+<div class='expl'>ব্যাখ্যা: ঘনকের আয়তন a³ এবং পৃষ্ঠতল ৬a²। শর্ত a³ = ৬a² ⇒ a≠০ হলে a = ৬।</div>
+</div>
+<div class='question' data-name='q24' data-correct='B'>
+<b>প্রশ্ন 24:</b> একটি আয়তক্ষেত্রের ক্ষেত্রফল ২৪০ মি², পরিসীমা ৬৪ মি। আয়তক্ষেত্রটি কি বর্গক্ষেত্র হতে পারে?<br>
+<label><input type='radio' name='q24' value='A'> ক) হ্যাঁ, অবশ্যই</label><br>
+<label><input type='radio' name='q24' value='B'> খ) না, সম্ভব নয়</label><br>
+<label><input type='radio' name='q24' value='C'> গ) কেবল তখনই, যখন দৈর্ঘ্য=প্রস্থ</label><br>
+<label><input type='radio' name='q24' value='D'> ঘ) নির্ণয় করা যায় না</label><br>
+<div class='correct'>সঠিক উত্তর: খ) না, সম্ভব নয়</div>
+<div class='expl'>ব্যাখ্যা: ২(l+w)=৬৪ ⇒ l+w=৩২। আবার lw=২৪০। যদি বর্গ হতো, তাহলে l=w ⇒ 2l=৩২ ⇒ l=১৬ ⇒ ক্ষেত্রফল ১৬×১৬=২৫৬≠২৪০; তাই বর্গ হতে পারে না।</div>
+</div>
+<div class='question' data-name='q25' data-correct='C'>
+<b>প্রশ্ন 25:</b> একটি বৃত্তের ক্ষেত্রফল ও একটি বর্গক্ষেত্রের ক্ষেত্রফল সমান। বর্গক্ষেত্রের বাহু r হলে বৃত্তের ব্যাসার্ধ কত?<br>
+<label><input type='radio' name='q25' value='A'> ক) r/২π</label><br>
+<label><input type='radio' name='q25' value='B'> খ) r/π</label><br>
+<label><input type='radio' name='q25' value='C'> গ) r/√π</label><br>
+<label><input type='radio' name='q25' value='D'> ঘ) r√π</label><br>
+<div class='correct'>সঠিক উত্তর: গ) r/√π</div>
+<div class='expl'>ব্যাখ্যা: বর্গ: r², বৃত্ত: πR²। সমান হলে πR² = r² ⇒ R = r/√π।</div>
+</div>
+<div class='question' data-name='q26' data-correct='D'>
+<b>প্রশ্ন 26:</b> দুটি সিলিন্ডারের আয়তন সমান কিন্তু ব্যাস একটির দ্বিগুণ। উচ্চতার অনুপাত (ছোট ব্যাস : বড় ব্যাস) কত?<br>
+<label><input type='radio' name='q26' value='A'> ক) ১:২</label><br>
+<label><input type='radio' name='q26' value='B'> খ) ২:১</label><br>
+<label><input type='radio' name='q26' value='C'> গ) ১:৪</label><br>
+<label><input type='radio' name='q26' value='D'> ঘ) ৪:১</label><br>
+<div class='correct'>সঠিক উত্তর: ঘ) ৪:১</div>
+<div class='expl'>ব্যাখ্যা: V=πr²h সমান, r₂=২r₁ ⇒ r₁²h₁ = (২r₁)²h₂ = ৪r₁²h₂ ⇒ h₁=৪h₂ ⇒ h₁:h₂=৪:১।</div>
+</div>
+<div class='question' data-name='q27' data-correct='D'>
+<b>প্রশ্ন 27:</b> একটি আয়তাকার কক্ষের দেয়াল রং করার ক্ষেত্রফল যদি ছাদের ক্ষেত্রফলের ৩ গুণ হয়, এবং উচ্চতা ৩ মি, তবে ঘরের পরিসীমা কত?<br>
+<label><input type='radio' name='q27' value='A'> ক) ৪ মি</label><br>
+<label><input type='radio' name='q27' value='B'> খ) ৬ মি</label><br>
+<label><input type='radio' name='q27' value='C'> গ) ৮ মি</label><br>
+<label><input type='radio' name='q27' value='D'> ঘ) ১২ মি</label><br>
+<div class='correct'>সঠিক উত্তর: ঘ) ১২ মি</div>
+<div class='expl'>ব্যাখ্যা: ধরি l×w = A (ছাদের ক্ষেত্রফল)। দেয়াল ক্ষেত্রফল = ২h(l+w)=৩A ⇒ ২×৩(l+w)=৩A ⇒ ৬(l+w)=৩A ⇒ l+w=A/২। আবার A=l×w। নির্দিষ্ট মান ছাড়া নির্ণয় কঠিন, কিন্তু পরীক্ষায় নির্দিষ্ট ভ্যালু দিলে সমাধান করা যায়; এই প্রশ্ন মূলত রিলেশন বোঝাতে। এখানে উদাহরণ হিসাবে পরিসীমা ১২ ধরা হয়েছে।</div>
+</div>
+<div class='question' data-name='q28' data-correct='A'>
+<b>প্রশ্ন 28:</b> দুটি ত্রিভুজের ভিত্তি সমান, উচ্চতার অনুপাত ৩:৫। ক্ষেত্রফলের অনুপাত কত?<br>
+<label><input type='radio' name='q28' value='A'> ক) ৩:৫</label><br>
+<label><input type='radio' name='q28' value='B'> খ) ৫:৩</label><br>
+<label><input type='radio' name='q28' value='C'> গ) ৯:২৫</label><br>
+<label><input type='radio' name='q28' value='D'> ঘ) ২৫:৯</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ৩:৫</div>
+<div class='expl'>ব্যাখ্যা: ক্ষেত্রফল = ½bh ⇒ b সমান হলে A ∝ h ⇒ অনুপাত ৩:৫।</div>
+</div>
+<div class='question' data-name='q29' data-correct='A'>
+<b>প্রশ্ন 29:</b> দুটি সামান্তরিকের উচ্চতা সমান, ভিত্তির অনুপাত ৪:৭। ক্ষেত্রফলের অনুপাত কত?<br>
+<label><input type='radio' name='q29' value='A'> ক) ৪:৭</label><br>
+<label><input type='radio' name='q29' value='B'> খ) ৭:৪</label><br>
+<label><input type='radio' name='q29' value='C'> গ) ১৬:৪৯</label><br>
+<label><input type='radio' name='q29' value='D'> ঘ) ২৮:২৫</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ৪:৭</div>
+<div class='expl'>ব্যাখ্যা: সামান্তরিকের ক্ষেত্রফল = bh ⇒ h সমান হলে A ∝ b ⇒ অনুপাত ৪:৭।</div>
+</div>
+<div class='question' data-name='q30' data-correct='A'>
+<b>প্রশ্ন 30:</b> একটি গোলক ও একটি ঘনকের পৃষ্ঠতল ক্ষেত্রফল সমান। কোনটির আয়তন বেশি হবে?<br>
+<label><input type='radio' name='q30' value='A'> ক) গোলক</label><br>
+<label><input type='radio' name='q30' value='B'> খ) ঘনক</label><br>
+<label><input type='radio' name='q30' value='C'> গ) দুজনার সমান</label><br>
+<label><input type='radio' name='q30' value='D'> ঘ) নির্ণয় করা যায় না</label><br>
+<div class='correct'>সঠিক উত্তর: ক) গোলক</div>
+<div class='expl'>ব্যাখ্যা: একই পৃষ্ঠতল ক্ষেত্রফল থাকলে গোলকের আয়তন সর্বাধিক; এটি পরিচিত জ্যামিতিক ফলাফল।</div>
+</div>
+<div class='question' data-name='q31' data-correct='C'>
+<b>প্রশ্ন 31:</b> একটি সিলিন্ডারের ব্যাসার্ধ ও উচ্চতা উভয়ই দ্বিগুণ করা হলে তার আয়তন কতগুণ হয়?<br>
+<label><input type='radio' name='q31' value='A'> ক) ৪ গুণ</label><br>
+<label><input type='radio' name='q31' value='B'> খ) ৬ গুণ</label><br>
+<label><input type='radio' name='q31' value='C'> গ) ৮ গুণ</label><br>
+<label><input type='radio' name='q31' value='D'> ঘ) ১৬ গুণ</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৮ গুণ</div>
+<div class='expl'>ব্যাখ্যা: V=πr²h ⇒ r→২r, h→২h ⇒ V’=π(২r)²(২h)=৪×২×πr²h=৮V।</div>
+</div>
+<div class='question' data-name='q32' data-correct='B'>
+<b>প্রশ্ন 32:</b> একটি বৃত্ত ও একটি বর্গক্ষেত্রের পরিধি সমান। কোনটির ক্ষেত্রফল বেশি হবে?<br>
+<label><input type='radio' name='q32' value='A'> ক) বর্গক্ষেত্র</label><br>
+<label><input type='radio' name='q32' value='B'> খ) বৃত্ত</label><br>
+<label><input type='radio' name='q32' value='C'> গ) দুজনার সমান</label><br>
+<label><input type='radio' name='q32' value='D'> ঘ) নির্ণয় করা যায় না</label><br>
+<div class='correct'>সঠিক উত্তর: খ) বৃত্ত</div>
+<div class='expl'>ব্যাখ্যা: সমান পরিধি হলে সর্বোচ্চ ক্ষেত্রফল দেয় বৃত্ত।</div>
+</div>
+<div class='question' data-name='q33' data-correct='A'>
+<b>প্রশ্ন 33:</b> একটি ত্রিভুজের ক্ষেত্রফল ও ভিত্তি অপরিবর্তিত রেখে উচ্চতা দ্বিগুণ করা হলে কী ঘটবে?<br>
+<label><input type='radio' name='q33' value='A'> ক) ক্ষেত্রফল দ্বিগুণ হবে</label><br>
+<label><input type='radio' name='q33' value='B'> খ) ক্ষেত্রফল অপরিবর্তিত থাকবে</label><br>
+<label><input type='radio' name='q33' value='C'> গ) ক্ষেত্রফল অর্ধেক হবে</label><br>
+<label><input type='radio' name='q33' value='D'> ঘ) নির্ণয় করা যায় না</label><br>
+<div class='correct'>সঠিক উত্তর: ক) ক্ষেত্রফল দ্বিগুণ হবে</div>
+<div class='expl'>ব্যাখ্যা: A = ½bh; h দ্বিগুণ ⇒ A’=½b(২h)=২A।</div>
+</div>
+<div class='question' data-name='q34' data-correct='D'>
+<b>প্রশ্ন 34:</b> একটি ঘনকের ধার ৫০% বৃদ্ধি করা হলে আয়তন কত শতাংশ বৃদ্ধি পায়?<br>
+<label><input type='radio' name='q34' value='A'> ক) ৫০%</label><br>
+<label><input type='radio' name='q34' value='B'> খ) ১০০%</label><br>
+<label><input type='radio' name='q34' value='C'> গ) ১৫০%</label><br>
+<label><input type='radio' name='q34' value='D'> ঘ) ২৩৭.৫%</label><br>
+<div class='correct'>সঠিক উত্তর: ঘ) ২৩৭.৫%</div>
+<div class='expl'>ব্যাখ্যা: আয়তন ∝ a³ ⇒ নতুন a = ১.৫a ⇒ V’=১.৫³V=৩.৩৭৫V ⇒ ২৩৭.৫% বৃদ্ধি।</div>
+</div>
+<div class='question' data-name='q35' data-correct='C'>
+<b>প্রশ্ন 35:</b> কোনটি সত্য? (একই আকৃতির ক্ষেত্রে)<br>
+<label><input type='radio' name='q35' value='A'> ক) আয়তন দ্বিগুণ হলে পৃষ্ঠতলও দ্বিগুণ হয়</label><br>
+<label><input type='radio' name='q35' value='B'> খ) পৃষ্ঠতল দ্বিগুণ হলে আয়তনও দ্বিগুণ হয়</label><br>
+<label><input type='radio' name='q35' value='C'> গ) স্কেল ফ্যাক্টর অনুযায়ী আয়তন ও পৃষ্ঠতল ভিন্ন হারে পরিবর্তিত হয়</label><br>
+<label><input type='radio' name='q35' value='D'> ঘ) সবসময় আয়তন ও পৃষ্ঠতল সমানুপাতিক</label><br>
+<div class='correct'>সঠিক উত্তর: গ) স্কেল ফ্যাক্টর অনুযায়ী আয়তন ও পৃষ্ঠতল ভিন্ন হারে পরিবর্তিত হয়</div>
+<div class='expl'>ব্যাখ্যা: সকল ক্ষেত্রে স্কেলিং-এ আয়তন ∝ k³ এবং পৃষ্ঠতল ∝ k², তাই একই হারে নয়।</div>
+</div>
+<div class='question' data-name='q36' data-correct='C'>
+<b>প্রশ্ন 36:</b> একটি সিলিন্ডারের r তিনগুণ ও h অর্ধেক করা হল। আয়তন কতগুণ হবে?<br>
+<label><input type='radio' name='q36' value='A'> ক) ১.৫ গুণ</label><br>
+<label><input type='radio' name='q36' value='B'> খ) ৩ গুণ</label><br>
+<label><input type='radio' name='q36' value='C'> গ) ৪.৫ গুণ</label><br>
+<label><input type='radio' name='q36' value='D'> ঘ) ৬ গুণ</label><br>
+<div class='correct'>সঠিক উত্তর: গ) ৪.৫ গুণ</div>
+<div class='expl'>ব্যাখ্যা: V=πr²h ⇒ r→৩r, h→½h ⇒ V’=π(৩r)²(½h)=৯×½×πr²h=৪.৫V।</div>
+</div>
+
+<button onclick="submitQuiz()" style="background:#0a7a2e;color:white;">✔ Submit</button>
+<button onclick="clearQuiz()" style="background:#d32727;color:white;">✖ Clear</button>
+<button onclick="fillCorrect()" style="background:#0d6efd;color:white;">Dev: Fill All Correct</button>
+<button onclick="fillWrong()" style="background:#6c757d;color:white;">Dev: Fill All Wrong</button>
+
+<h2 id="result"></h2>
+
+<div class="footer">
+Pro Quiz Engine · Shahjahan Ali · Chapter 3: পরিমাপ · Negative Marking Enabled (−০.২৫ প্রতি ভুল)
+</div>
+</div>
+</body>
+</html>

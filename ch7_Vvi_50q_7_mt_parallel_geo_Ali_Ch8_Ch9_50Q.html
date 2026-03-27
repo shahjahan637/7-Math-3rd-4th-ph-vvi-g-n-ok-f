@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Pro Math Quiz – Chapter 8 & 9 | Shahjahan Ali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Advanced Pro Bilingual Math Quiz (Bangla + English) with timer, autosave, scoring, and self-test tools for Chapter 8: Parallel Lines and Chapter 9: Triangles." />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6fb;
+      color: #222;
+    }
+    header {
+      background: linear-gradient(135deg, #1b4f72, #21618c);
+      color: #fff;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .brand {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+    main {
+      max-width: 1100px;
+      margin: 16px auto 32px;
+      padding: 0 10px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .pill {
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      font-size: 0.85rem;
+    }
+    .pill label {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #555;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccd1d9;
+      background: #fff;
+    }
+    .timer {
+      font-weight: 700;
+      color: #c0392b;
+      font-size: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .card-sub {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      margin: 6px 0;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+    .q-text.bn { font-weight: 500; }
+    .q-meta {
+      font-size: 0.78rem;
+      color: #777;
+      margin-bottom: 4px;
+    }
+    .options { margin-top: 4px; }
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      transition: background 0.15s, transform 0.08s;
+      cursor: pointer;
+    }
+    .option-row input { margin-top: 3px; }
+    .option-label {
+      flex: 1;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .option-row:hover {
+      background: #f4f6ff;
+      transform: translateY(-1px);
+    }
+    .option-row.correct {
+      background: #1e8449;
+      color: #fff;
+    }
+    .option-row.wrong-selected {
+      background: #c0392b;
+      color: #fff;
+    }
+    .option-row.correct .bn,
+    .option-row.correct .en,
+    .option-row.wrong-selected .bn,
+    .option-row.wrong-selected .en {
+      color: inherit;
+    }
+    .dev-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dev-tools button,
+    .actions button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.09);
+      white-space: nowrap;
+    }
+    .dev-tools button:hover,
+    .actions button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .btn-primary {
+      background: #21618c;
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      color: #21618c;
+      border: 1px solid #21618c;
+      box-shadow: none;
+    }
+    .btn-soft-danger {
+      background: #fdecea;
+      color: #c0392b;
+      border: 1px solid #fadbd8;
+    }
+    .btn-soft-success {
+      background: #e8f8f5;
+      color: #148f77;
+      border: 1px solid #d1f2eb;
+    }
+    .btn-soft-warning {
+      background: #fef5e7;
+      color: #b9770e;
+      border: 1px solid #fdebd0;
+    }
+    .btn-soft-info {
+      background: #ebf5fb;
+      color: #1b4f72;
+      border: 1px solid #d6eaf8;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .result-panel {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fdfefe;
+      border: 1px solid #d6eaf8;
+      font-size: 0.9rem;
+    }
+    .result-panel h3 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+    .result-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-success { background: #e8f8f5; color: #148f77; }
+    .badge-danger { background: #fdecea; color: #c0392b; }
+    .badge-info { background: #ebf5fb; color: #1b4f72; }
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #777;
+      padding: 10px 0 16px;
+    }
+    footer span { display: block; }
+    .hidden { display: none !important; }
+    @media print {
+      header, .top-bar, .dev-tools, .actions { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ddd; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced Pro Bilingual Math Quiz</h1>
+    <p>Chapter 8: Parallel Lines &nbsp; | &nbsp; Chapter 9: Triangles</p>
+    <div class="brand">Branding: Shahjahan Ali</div>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div class="pill">
+        <label for="languageMode">Language</label>
+        <select id="languageMode">
+          <option value="both">Bangla + English</option>
+          <option value="bn">Bangla Only</option>
+          <option value="en">English Only</option>
+        </select>
+      </div>
+
+      <div class="pill">
+        <span>⏱ Timer:</span>
+        <span class="timer" id="timerDisplay">30:00</span>
+      </div>
+
+      <div class="pill">
+        <span>💾 Status:</span>
+        <span id="saveStatus">Autosave ready</span>
+      </div>
+    </div>
+
+    <section id="quizContainer"></section>
+
+    <section class="card">
+      <div class="card-title">Self-Test &amp; Dev Tools</div>
+      <div class="card-sub">Use these tools while designing or practising. In exam mode, simply ignore them.</div>
+      <div class="dev-tools">
+        <button id="btnSelfTest" class="btn-soft-info">Run Self-Test</button>
+        <button id="btnFillCorrect" class="btn-soft-success">Fill All Correct</button>
+        <button id="btnFillWrong" class="btn-soft-warning">Fill All Wrong</button>
+        <button id="btnClearAll" class="btn-soft-danger">Clear All</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Submit &amp; Score</div>
+      <div class="card-sub">After selecting all answers, click on <strong>Evaluate Now</strong>.</div>
+      <div class="actions">
+        <button id="btnEvaluate" class="btn-primary">✅ Evaluate Now</button>
+        <button id="btnPrint" class="btn-outline">🖨 Print Result</button>
+      </div>
+      <div id="resultPanel" class="result-panel hidden">
+        <h3>Result Summary</h3>
+        <div class="result-stats">
+          <span id="statScore" class="badge badge-success"></span>
+          <span id="statCorrect" class="badge badge-success"></span>
+          <span id="statWrong" class="badge badge-danger"></span>
+          <span id="statUnanswered" class="badge badge-info"></span>
+          <span id="statPercent" class="badge badge-info"></span>
+        </div>
+        <p id="feedbackText" style="margin-top:8px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Offline-capable single-file quiz | Auto-save in this browser only</span>
+    <span>Developed for educational use | © 2025 Shahjahan Ali</span>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": "C8_Q1",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Parallel lines – corresponding angles",
+    "bn": "যদি দুটি সমান্তরাল রেখা একটি ছেদক দ্বারা ছেদিত হয় তবে সমকোণজোড়ার মান কেমন হয়?",
+    "en": "When two parallel lines are cut by a transversal, how are corresponding angles related?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমান",
+        "en": "Equal"
+      },
+      {
+        "key": "B",
+        "bn": "সম্পূরক",
+        "en": "Supplementary"
+      },
+      {
+        "key": "C",
+        "bn": "বিপরীত",
+        "en": "Opposite"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q2",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Parallel lines – alternate interior angles",
+    "bn": "দুটি সমান্তরাল রেখা ছেদক দ্বারা ছেদিত হলে অন্তর্বর্তী কোণ দুটি কী হয়?",
+    "en": "When two parallel lines are cut by a transversal, how are alternate interior angles related?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমান",
+        "en": "Equal"
+      },
+      {
+        "key": "B",
+        "bn": "সম্পূরক",
+        "en": "Supplementary"
+      },
+      {
+        "key": "C",
+        "bn": "বিপরীত",
+        "en": "Opposite"
+      },
+      {
+        "key": "D",
+        "bn": "সর্বদা ৯০°",
+        "en": "Always 90°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q3",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Co-interior angles",
+    "bn": "একই পাশে অন্তর্বর্তী কোণদ্বয়ের সমষ্টি কত?",
+    "en": "What is the sum of co-interior (same-side interior) angles when lines are parallel?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "B",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "C",
+        "bn": "২৭০°",
+        "en": "270°"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q4",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Corresponding angles",
+    "bn": "AB ∥ CD এবং PQ ছেদক হলে ∠APQ = 70°। ∠PQD এর মান কত?",
+    "en": "If AB ∥ CD and PQ is a transversal with ∠APQ = 70°, what is ∠PQD?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৭০°",
+        "en": "70°"
+      },
+      {
+        "key": "B",
+        "bn": "১১০°",
+        "en": "110°"
+      },
+      {
+        "key": "C",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "D",
+        "bn": "৯০°",
+        "en": "90°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q5",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Distance between parallel lines",
+    "bn": "দুটি সমান্তরাল রেখার মধ্যে দূরত্ব সম্পর্কে সঠিক উক্তি কোনটি?",
+    "en": "Which statement about the distance between two parallel lines is correct?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সর্বত্র সমান",
+        "en": "Same everywhere"
+      },
+      {
+        "key": "B",
+        "bn": "কখনো সমান, কখনো ভিন্ন",
+        "en": "Sometimes same, sometimes different"
+      },
+      {
+        "key": "C",
+        "bn": "সর্বত্র ভিন্ন",
+        "en": "Different everywhere"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q6",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Vertically opposite angles",
+    "bn": "ছেদক দ্বারা গঠিত বিপরীত কোণ দুটি—",
+    "en": "The vertically opposite angles formed by a transversal are —",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমান",
+        "en": "Equal"
+      },
+      {
+        "key": "B",
+        "bn": "অসমান",
+        "en": "Not equal"
+      },
+      {
+        "key": "C",
+        "bn": "সম্পূরক",
+        "en": "Supplementary"
+      },
+      {
+        "key": "D",
+        "bn": "সর্বদা সমকোণ",
+        "en": "Always right angles"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q7",
+    "chapter": "8",
+    "type": "Application",
+    "topic": "Alternate interior angles",
+    "bn": "∠1 = 120°, AB ∥ CD হলে ∠2 কত? (∠1 ও ∠2 alternate interior)",
+    "en": "If ∠1 = 120° and AB ∥ CD, what is ∠2 (alternate interior)?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১২০°",
+        "en": "120°"
+      },
+      {
+        "key": "B",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "C",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "D",
+        "bn": "৩০°",
+        "en": "30°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q8",
+    "chapter": "8",
+    "type": "Application",
+    "topic": "Same-side interior angles",
+    "bn": "যদি ∠APQ = 85° হয় এবং PQ একটি ছেদক হয় তবে ∠PQR কত? (same-side interior)",
+    "en": "If ∠APQ = 85° and PQ is a transversal, what is same-side interior ∠PQR?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৯৫°",
+        "en": "95°"
+      },
+      {
+        "key": "B",
+        "bn": "৮৫°",
+        "en": "85°"
+      },
+      {
+        "key": "C",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q9",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Supplementary angles",
+    "bn": "দুটি সমান্তরাল রেখার ছেদকে গঠিত ∠a ও ∠b সম্পূরক। তাহলে ∠a = ৭০° হলে ∠b কত?",
+    "en": "Two angles ∠a and ∠b formed by a transversal of parallel lines are supplementary. If ∠a = 70°, what is ∠b?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১১০°",
+        "en": "110°"
+      },
+      {
+        "key": "B",
+        "bn": "৭০°",
+        "en": "70°"
+      },
+      {
+        "key": "C",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "D",
+        "bn": "৫০°",
+        "en": "50°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q10",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Alternate angles",
+    "bn": "AB ∥ CD হলে ∠1 = ৬৫° হলে alternate angle ∠2 কত?",
+    "en": "If AB ∥ CD and ∠1 = 65°, what is alternate angle ∠2?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১১৫°",
+        "en": "115°"
+      },
+      {
+        "key": "B",
+        "bn": "৬৫°",
+        "en": "65°"
+      },
+      {
+        "key": "C",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "D",
+        "bn": "৮৫°",
+        "en": "85°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q11",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Same-side interior sum",
+    "bn": "সমান্তরাল রেখার ধর্ম ব্যবহার করে প্রমাণ করা যায়, same-side interior ∠A + ∠B = কত?",
+    "en": "Using properties of parallel lines, what is ∠A + ∠B for same-side interior angles?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "B",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "C",
+        "bn": "২৭০°",
+        "en": "270°"
+      },
+      {
+        "key": "D",
+        "bn": "৩৬০°",
+        "en": "360°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q12",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Number of angles",
+    "bn": "যদি একটি রেখা দুটি সমান্তরাল রেখাকে ছেদ করে তবে গঠিত সমকোণ সংখ্যা কত?",
+    "en": "If a line cuts two parallel lines, how many corresponding angles are formed?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪",
+        "en": "4"
+      },
+      {
+        "key": "B",
+        "bn": "৬",
+        "en": "6"
+      },
+      {
+        "key": "C",
+        "bn": "৮",
+        "en": "8"
+      },
+      {
+        "key": "D",
+        "bn": "২",
+        "en": "2"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C8_Q13",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Corresponding angles",
+    "bn": "যদি ∠1 = ৭৫°, তবে corresponding angle ∠2 কত?",
+    "en": "If ∠1 = 75°, what is its corresponding angle ∠2?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১০৫°",
+        "en": "105°"
+      },
+      {
+        "key": "B",
+        "bn": "৭৫°",
+        "en": "75°"
+      },
+      {
+        "key": "C",
+        "bn": "৮৫°",
+        "en": "85°"
+      },
+      {
+        "key": "D",
+        "bn": "৯০°",
+        "en": "90°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q14",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Right angles",
+    "bn": "দুটি সমান্তরাল রেখাকে যদি একটি লম্ব ছেদক দ্বারা ছেদ করা হয় তবে গঠিত প্রতিটি কোণ কত?",
+    "en": "If two parallel lines are cut by a perpendicular transversal, what is each angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "B",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "C",
+        "bn": "১২০°",
+        "en": "120°"
+      },
+      {
+        "key": "D",
+        "bn": "১৮০°",
+        "en": "180°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q15",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Alternate exterior angles",
+    "bn": "∠x ও ∠y যদি alternate exterior angle হয় তবে AB ∥ CD হলে ∠x = ∠y প্রমাণ করা যায়।",
+    "en": "If ∠x and ∠y are alternate exterior angles and AB ∥ CD, then ∠x = ∠y can be proved.",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সত্য",
+        "en": "True"
+      },
+      {
+        "key": "B",
+        "bn": "মিথ্যা",
+        "en": "False"
+      },
+      {
+        "key": "C",
+        "bn": "আংশিক সত্য",
+        "en": "Partly true"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q16",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Corresponding angles",
+    "bn": "AB ∥ CD হলে, ∠P = ৫০° (corresponding), তবে অন্য corresponding কোণ কত?",
+    "en": "If AB ∥ CD and ∠P = 50° (corresponding), what is the other corresponding angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "B",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "C",
+        "bn": "১০০°",
+        "en": "100°"
+      },
+      {
+        "key": "D",
+        "bn": "১৩০°",
+        "en": "130°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q17",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Same-side interior angles",
+    "bn": "∠A = ৬০° হলে তার same-side interior কোণ ∠B কত?",
+    "en": "If ∠A = 60°, what is its same-side interior angle ∠B?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "B",
+        "bn": "১২০°",
+        "en": "120°"
+      },
+      {
+        "key": "C",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "D",
+        "bn": "১৮০°",
+        "en": "180°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q18",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Corresponding angles",
+    "bn": "যদি AB ∥ CD এবং ∠1 = ∠2 হয় তবে ∠1 ও ∠2 কোন ধরনের কোণ?",
+    "en": "If AB ∥ CD and ∠1 = ∠2, what type of angles are ∠1 and ∠2?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমান্তরাল কোণ",
+        "en": "Parallel angles"
+      },
+      {
+        "key": "B",
+        "bn": "corresponding কোণ",
+        "en": "Corresponding angles"
+      },
+      {
+        "key": "C",
+        "bn": "adjacent কোণ",
+        "en": "Adjacent angles"
+      },
+      {
+        "key": "D",
+        "bn": "interior কোণ",
+        "en": "Interior angles"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q19",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Alternate interior angles",
+    "bn": "AB ∥ CD হলে, ∠x = ৪৫° হলে alternate interior ∠y কত?",
+    "en": "If AB ∥ CD and ∠x = 45°, what is alternate interior angle ∠y?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪৫°",
+        "en": "45°"
+      },
+      {
+        "key": "B",
+        "bn": "১৩৫°",
+        "en": "135°"
+      },
+      {
+        "key": "C",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "D",
+        "bn": "১৮০°",
+        "en": "180°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q20",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Number of angles",
+    "bn": "যদি দুটি সমান্তরাল রেখা একই ছেদক দ্বারা ছেদিত হয় তবে গঠিত কোণের সংখ্যা কত?",
+    "en": "If two parallel lines are cut by the same transversal, how many angles are formed?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "২",
+        "en": "2"
+      },
+      {
+        "key": "B",
+        "bn": "৪",
+        "en": "4"
+      },
+      {
+        "key": "C",
+        "bn": "৬",
+        "en": "6"
+      },
+      {
+        "key": "D",
+        "bn": "৮",
+        "en": "8"
+      }
+    ],
+    "correct": "D"
+  },
+  {
+    "id": "C8_Q21",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Angle product",
+    "bn": "AB ∥ CD হলে corresponding angle এর গুণফল কত? (প্রতিটি কোণ ৭০°)",
+    "en": "If AB ∥ CD and each corresponding angle is 70°, what is their product?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৭০×১১০",
+        "en": "70×110"
+      },
+      {
+        "key": "B",
+        "bn": "৭০×৭০",
+        "en": "70×70"
+      },
+      {
+        "key": "C",
+        "bn": "৯০×৭০",
+        "en": "90×70"
+      },
+      {
+        "key": "D",
+        "bn": "১৮০×৭০",
+        "en": "180×70"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q22",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Alternate interior equality",
+    "bn": "একটি ছেদক দ্বারা দুটি সমান্তরাল রেখায় গঠিত অন্তর্বর্তী কোণদ্বয়ের অন্তর সর্বদা কত?",
+    "en": "For two parallel lines cut by a transversal, what is always the difference between the two alternate interior angles?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "০°",
+        "en": "0°"
+      },
+      {
+        "key": "B",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "C",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q23",
+    "chapter": "8",
+    "type": "Understanding",
+    "topic": "Same-side interior",
+    "bn": "যদি AB ∥ CD এবং ∠1 + ∠2 = ১৮০° তবে ∠1, ∠2 কী ধরণের কোণ?",
+    "en": "If AB ∥ CD and ∠1 + ∠2 = 180°, what type of angles are ∠1 and ∠2?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "corresponding",
+        "en": "Corresponding"
+      },
+      {
+        "key": "B",
+        "bn": "same-side interior",
+        "en": "Same-side interior"
+      },
+      {
+        "key": "C",
+        "bn": "alternate interior",
+        "en": "Alternate interior"
+      },
+      {
+        "key": "D",
+        "bn": "vertical",
+        "en": "Vertical"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C8_Q24",
+    "chapter": "8",
+    "type": "Application",
+    "topic": "Same-side interior angles",
+    "bn": "AB ∥ CD হলে ∠P = ১২০°, ∠Q কত? (same-side interior)",
+    "en": "If AB ∥ CD and ∠P = 120°, what is same-side interior angle ∠Q?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "B",
+        "bn": "৭০°",
+        "en": "70°"
+      },
+      {
+        "key": "C",
+        "bn": "৮০°",
+        "en": "80°"
+      },
+      {
+        "key": "D",
+        "bn": "৯০°",
+        "en": "90°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C8_Q25",
+    "chapter": "8",
+    "type": "Knowledge",
+    "topic": "Corresponding angles",
+    "bn": "AB ∥ CD, PQ ছেদক হলে corresponding angle সর্বদা—",
+    "en": "If AB ∥ CD and PQ is a transversal, corresponding angles are always —",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমান",
+        "en": "Equal"
+      },
+      {
+        "key": "B",
+        "bn": "সম্পূরক",
+        "en": "Supplementary"
+      },
+      {
+        "key": "C",
+        "bn": "বিপরীত",
+        "en": "Opposite"
+      },
+      {
+        "key": "D",
+        "bn": "নির্ণেয় নয়",
+        "en": "Not determinable"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q1",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Triangle angle sum",
+    "bn": "একটি ত্রিভুজের তিন কোণের যোগফল কত?",
+    "en": "What is the sum of the three interior angles of a triangle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "B",
+        "bn": "১৮০°",
+        "en": "180°"
+      },
+      {
+        "key": "C",
+        "bn": "২৭০°",
+        "en": "270°"
+      },
+      {
+        "key": "D",
+        "bn": "৩৬০°",
+        "en": "360°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q2",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Equilateral triangle",
+    "bn": "একটি সমবাহু ত্রিভুজের প্রতিটি কোণ কত?",
+    "en": "What is each angle of an equilateral triangle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪৫°",
+        "en": "45°"
+      },
+      {
+        "key": "B",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "C",
+        "bn": "৯০°",
+        "en": "90°"
+      },
+      {
+        "key": "D",
+        "bn": "১২০°",
+        "en": "120°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q3",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Right triangle angles",
+    "bn": "একটি সমকোণী ত্রিভুজে যদি একটি কোণ ৩০° হয় তবে অপর কোণ কত?",
+    "en": "In a right triangle, if one acute angle is 30°, what is the other acute angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪৫°",
+        "en": "45°"
+      },
+      {
+        "key": "B",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "C",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "D",
+        "bn": "৯০°",
+        "en": "90°"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q4",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Angle sum",
+    "bn": "একটি ত্রিভুজের দুটি কোণ ৭০° ও ৬০° হলে তৃতীয় কোণ কত?",
+    "en": "If a triangle has angles 70° and 60°, what is the third angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "B",
+        "bn": "৪০°",
+        "en": "40°"
+      },
+      {
+        "key": "C",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "D",
+        "bn": "৩০°",
+        "en": "30°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q5",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Isosceles triangle",
+    "bn": "একটি সমদ্বিবাহু ত্রিভুজের শীর্ষকোণ ৫০° হলে প্রতিটি ভূমি কোণ কত?",
+    "en": "If the vertex angle of an isosceles triangle is 50°, what is each base angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "B",
+        "bn": "৬৫°",
+        "en": "65°"
+      },
+      {
+        "key": "C",
+        "bn": "৭০°",
+        "en": "70°"
+      },
+      {
+        "key": "D",
+        "bn": "৭৫°",
+        "en": "75°"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q6",
+    "chapter": "9",
+    "type": "Application",
+    "topic": "Equilateral area",
+    "bn": "একটি সমবাহু ত্রিভুজের প্রতিটি বাহু ১০ সেমি। এর ক্ষেত্রফল কত?",
+    "en": "An equilateral triangle has side length 10 cm. What is its area?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪০√৩",
+        "en": "40√3"
+      },
+      {
+        "key": "B",
+        "bn": "২৫√৩",
+        "en": "25√3"
+      },
+      {
+        "key": "C",
+        "bn": "৫০√৩",
+        "en": "50√3"
+      },
+      {
+        "key": "D",
+        "bn": "১০√৩",
+        "en": "10√3"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q7",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Pythagorean triple",
+    "bn": "বাহু ৫, ১২, ১৩ হলে ত্রিভুজটি কোন ধরনের?",
+    "en": "If the sides of a triangle are 5, 12, 13, what type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "B",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "C",
+        "bn": "সমকোণী",
+        "en": "Right-angled"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q8",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Isosceles triangle",
+    "bn": "একটি সমদ্বিবাহু ত্রিভুজে শীর্ষকোণ ১০০° হলে প্রতিটি ভূমি কোণ কত?",
+    "en": "In an isosceles triangle, if the vertex angle is 100°, what is each base angle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৪০°",
+        "en": "40°"
+      },
+      {
+        "key": "B",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "C",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "D",
+        "bn": "৭০°",
+        "en": "70°"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q9",
+    "chapter": "9",
+    "type": "Application",
+    "topic": "Equilateral height",
+    "bn": "একটি সমবাহু ত্রিভুজের উচ্চতা ৬√৩ সেমি। এর বাহুর দৈর্ঘ্য কত?",
+    "en": "The height of an equilateral triangle is 6√3 cm. What is its side length?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১০",
+        "en": "10"
+      },
+      {
+        "key": "B",
+        "bn": "১২",
+        "en": "12"
+      },
+      {
+        "key": "C",
+        "bn": "১৪",
+        "en": "14"
+      },
+      {
+        "key": "D",
+        "bn": "১৬",
+        "en": "16"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q10",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Pythagoras theorem",
+    "bn": "একটি সমকোণী ত্রিভুজে ভূমি ১৫ সেমি, লম্ব ৮ সেমি। অতিভুজ কত?",
+    "en": "In a right triangle, the base is 15 cm and the height is 8 cm. What is the hypotenuse?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১৫",
+        "en": "15"
+      },
+      {
+        "key": "B",
+        "bn": "১৬",
+        "en": "16"
+      },
+      {
+        "key": "C",
+        "bn": "১৭",
+        "en": "17"
+      },
+      {
+        "key": "D",
+        "bn": "১৮",
+        "en": "18"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q11",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Angle sum",
+    "bn": "একটি ত্রিভুজে কোণ ৪৫°, ৭৫°, x। x কত?",
+    "en": "In a triangle, the angles are 45°, 75°, and x. What is x?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৫০°",
+        "en": "50°"
+      },
+      {
+        "key": "B",
+        "bn": "৫৫°",
+        "en": "55°"
+      },
+      {
+        "key": "C",
+        "bn": "৬০°",
+        "en": "60°"
+      },
+      {
+        "key": "D",
+        "bn": "৬৫°",
+        "en": "65°"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q12",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Equilateral area formula",
+    "bn": "সমবাহু ত্রিভুজের ক্ষেত্রফল সূত্র কী?",
+    "en": "What is the formula for the area of an equilateral triangle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "√3/2 a²",
+        "en": "√3/2 a²"
+      },
+      {
+        "key": "B",
+        "bn": "√3/4 a²",
+        "en": "√3/4 a²"
+      },
+      {
+        "key": "C",
+        "bn": "1/2 ab sin C",
+        "en": "1/2 ab sin C"
+      },
+      {
+        "key": "D",
+        "bn": "(s(s−a)(s−b)(s−c))½",
+        "en": "(s(s−a)(s−b)(s−c))½"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q13",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Pythagorean triple",
+    "bn": "একটি ত্রিভুজের বাহু ৭, ২৪, ২৫ হলে এটি কোন ধরনের ত্রিভুজ?",
+    "en": "If a triangle has sides 7, 24, 25, what type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমকোণী",
+        "en": "Right-angled"
+      },
+      {
+        "key": "B",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "C",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q14",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Isosceles triangle",
+    "bn": "একটি ত্রিভুজের তিন বাহু ৫, ৫, ৬। এটি কোন ধরনের ত্রিভুজ?",
+    "en": "A triangle has three sides 5, 5, and 6. What type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "B",
+        "bn": "সমকোণী",
+        "en": "Right-angled"
+      },
+      {
+        "key": "C",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q15",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Isosceles right triangle",
+    "bn": "একটি সমকোণী ত্রিভুজে একটি কোণ ৪৫° হলে এটি কী ধরনের ত্রিভুজ?",
+    "en": "In a right triangle, if one angle is 45°, what type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "B",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "C",
+        "bn": "সমকোণী সমদ্বিবাহু",
+        "en": "Isosceles right"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q16",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Triangle area",
+    "bn": "ত্রিভুজের ক্ষেত্রফল সূত্র কোনটি?",
+    "en": "Which of the following is a basic formula for the area of a triangle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "1/2 bh",
+        "en": "1/2 bh"
+      },
+      {
+        "key": "B",
+        "bn": "√3/4 a²",
+        "en": "√3/4 a²"
+      },
+      {
+        "key": "C",
+        "bn": "2πr²",
+        "en": "2πr²"
+      },
+      {
+        "key": "D",
+        "bn": "lw",
+        "en": "lw"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q17",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Acute triangle",
+    "bn": "একটি ত্রিভুজে কোণ তিনটির মান ৮০°, ৭০°, ৩০°। এটি কোন ধরনের ত্রিভুজ?",
+    "en": "A triangle has angles 80°, 70°, and 30°. What type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      },
+      {
+        "key": "B",
+        "bn": "সমকোণী",
+        "en": "Right"
+      },
+      {
+        "key": "C",
+        "bn": "ন্যূনকোণী",
+        "en": "Acute"
+      },
+      {
+        "key": "D",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q18",
+    "chapter": "9",
+    "type": "Application",
+    "topic": "Area = 1/2 ab sin C",
+    "bn": "একটি ত্রিভুজের দুটি বাহু ৬ ও ৮। অন্তর্ভুক্ত কোণ ৬০° হলে ক্ষেত্রফল কত?",
+    "en": "A triangle has sides 6 and 8 with included angle 60°. What is its area?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "১২√৩",
+        "en": "12√3"
+      },
+      {
+        "key": "B",
+        "bn": "১৪√৩",
+        "en": "14√3"
+      },
+      {
+        "key": "C",
+        "bn": "১৫√৩",
+        "en": "15√3"
+      },
+      {
+        "key": "D",
+        "bn": "১৬√৩",
+        "en": "16√3"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q19",
+    "chapter": "9",
+    "type": "Higher-order",
+    "topic": "Heron's formula",
+    "bn": "একটি ত্রিভুজের বাহুগুলি ১৩, ১৪, ১৫ হলে এর ক্ষেত্রফল কত?",
+    "en": "A triangle has side lengths 13, 14, and 15. What is its area?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৮২",
+        "en": "82"
+      },
+      {
+        "key": "B",
+        "bn": "৮৪",
+        "en": "84"
+      },
+      {
+        "key": "C",
+        "bn": "৮৬",
+        "en": "86"
+      },
+      {
+        "key": "D",
+        "bn": "৮৮",
+        "en": "88"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q20",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Equilateral height",
+    "bn": "একটি সমবাহু ত্রিভুজের বাহু ৬ সেমি হলে এর উচ্চতা কত?",
+    "en": "If an equilateral triangle has side 6 cm, what is its height?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "২√৩",
+        "en": "2√3"
+      },
+      {
+        "key": "B",
+        "bn": "৩√৩",
+        "en": "3√3"
+      },
+      {
+        "key": "C",
+        "bn": "৪√৩",
+        "en": "4√3"
+      },
+      {
+        "key": "D",
+        "bn": "৫√৩",
+        "en": "5√3"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q21",
+    "chapter": "9",
+    "type": "Application",
+    "topic": "Height using Pythagoras",
+    "bn": "একটি সমদ্বিবাহু ত্রিভুজের দুটি সমান বাহু ১০ সেমি এবং ভূমি ১২ সেমি। উচ্চতা কত?",
+    "en": "An isosceles triangle has equal sides 10 cm and base 12 cm. What is the height?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৬",
+        "en": "6"
+      },
+      {
+        "key": "B",
+        "bn": "৭",
+        "en": "7"
+      },
+      {
+        "key": "C",
+        "bn": "৮",
+        "en": "8"
+      },
+      {
+        "key": "D",
+        "bn": "৯",
+        "en": "9"
+      }
+    ],
+    "correct": "C"
+  },
+  {
+    "id": "C9_Q22",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Isosceles right triangle",
+    "bn": "একটি ত্রিভুজের কোণ তিনটি ৯০°, ৪৫°, ৪৫°। এটি কোন ধরনের ত্রিভুজ?",
+    "en": "A triangle has angles 90°, 45°, and 45°. What type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "B",
+        "bn": "সমকোণী সমদ্বিবাহু",
+        "en": "Isosceles right"
+      },
+      {
+        "key": "C",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "B"
+  },
+  {
+    "id": "C9_Q23",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Isosceles triangle",
+    "bn": "একটি ত্রিভুজে দুটি কোণ ৪০° ও ৭০°। তৃতীয় কোণ কত এবং এটি কোন ধরনের ত্রিভুজ?",
+    "en": "In a triangle, two angles are 40° and 70°. What is the third angle and the type of triangle?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "৭০°, সমদ্বিবাহু",
+        "en": "70°, isosceles"
+      },
+      {
+        "key": "B",
+        "bn": "৬০°, সমবাহু",
+        "en": "60°, equilateral"
+      },
+      {
+        "key": "C",
+        "bn": "৭০°, স্থূলকোণী",
+        "en": "70°, obtuse"
+      },
+      {
+        "key": "D",
+        "bn": "৭০°, সমকোণী",
+        "en": "70°, right"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q24",
+    "chapter": "9",
+    "type": "Understanding",
+    "topic": "Classify triangle by sides",
+    "bn": "একটি ত্রিভুজে তিন বাহু ৭, ১০, ১২। এটি কোন ধরনের ত্রিভুজ?",
+    "en": "A triangle has sides 7, 10, and 12. What type of triangle is it?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "ন্যূনকোণী",
+        "en": "Acute"
+      },
+      {
+        "key": "B",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      },
+      {
+        "key": "C",
+        "bn": "সমকোণী",
+        "en": "Right"
+      },
+      {
+        "key": "D",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      }
+    ],
+    "correct": "A"
+  },
+  {
+    "id": "C9_Q25",
+    "chapter": "9",
+    "type": "Knowledge",
+    "topic": "Isosceles definition",
+    "bn": "একটি ত্রিভুজের দুটি বাহু সমান হলে তাকে কী বলে?",
+    "en": "If a triangle has two equal sides, what is it called?",
+    "options": [
+      {
+        "key": "A",
+        "bn": "সমবাহু",
+        "en": "Equilateral"
+      },
+      {
+        "key": "B",
+        "bn": "সমকোণী",
+        "en": "Right-angled"
+      },
+      {
+        "key": "C",
+        "bn": "সমদ্বিবাহু",
+        "en": "Isosceles"
+      },
+      {
+        "key": "D",
+        "bn": "স্থূলকোণী",
+        "en": "Obtuse"
+      }
+    ],
+    "correct": "C"
+  }
+];
+
+    const STORAGE_KEY = "advanced_pro_quiz_shahjahan_ali_ch8_ch9_v1";
+    let answers = {};
+    let evaluated = false;
+    let timerSeconds = 30 * 60;
+
+    function $(sel) { return document.querySelector(sel); }
+    function $all(sel) { return Array.from(document.querySelectorAll(sel)); }
+
+    function loadSavedAnswers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          answers = data;
+        }
+      } catch (e) {
+        console.warn("Could not load saved answers", e);
+      }
+    }
+
+    function saveAnswers() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+        const el = $("#saveStatus");
+        if (el) {
+          el.textContent = "Saved";
+          setTimeout(() => {
+            el.textContent = "Autosave ready";
+          }, 1200);
+        }
+      } catch (e) {
+        console.warn("Could not save answers", e);
+      }
+    }
+
+    function renderQuiz() {
+      const container = $("#quizContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.qid = q.id;
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = `Q${index + 1}. (Chapter ${q.chapter}, ${q.type})`;
+        card.appendChild(title);
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.textContent = `Topic: ${q.topic}`;
+        card.appendChild(meta);
+
+        const textBn = document.createElement("div");
+        textBn.className = "q-text bn";
+        textBn.textContent = q.bn;
+        card.appendChild(textBn);
+
+        const textEn = document.createElement("div");
+        textEn.className = "q-text en";
+        textEn.textContent = q.en;
+        card.appendChild(textEn);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        q.options.forEach(opt => {
+          const row = document.createElement("label");
+          row.className = "option-row";
+          row.dataset.optKey = opt.key;
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = q.id;
+          input.value = opt.key;
+
+          if (answers[q.id] === opt.key) {
+            input.checked = true;
+          }
+
+          input.addEventListener("change", () => {
+            answers[q.id] = opt.key;
+            saveAnswers();
+          });
+
+          const spanLabel = document.createElement("div");
+          spanLabel.className = "option-label";
+          spanLabel.innerHTML = `
+            <span class="badge badge-info" style="margin-right:4px;">${opt.key}</span>
+            <span class="bn">${opt.bn}</span>
+            <span class="en" style="margin-left:4px;">(${opt.en})</span>
+          `;
+
+          row.appendChild(input);
+          row.appendChild(spanLabel);
+          optsDiv.appendChild(row);
+        });
+
+        card.appendChild(optsDiv);
+        container.appendChild(card);
+      });
+
+      applyLanguageMode();
+    }
+
+    function applyLanguageMode() {
+      const mode = $("#languageMode").value;
+      const bnEls = $all(".bn");
+      const enEls = $all(".en");
+
+      if (mode === "both") {
+        bnEls.forEach(el => el.classList.remove("hidden"));
+        enEls.forEach(el => el.classList.remove("hidden"));
+      } else if (mode === "bn") {
+        bnEls.forEach(el => el.classList.remove("hidden"));
+        enEls.forEach(el => el.classList.add("hidden"));
+      } else if (mode === "en") {
+        bnEls.forEach(el => el.classList.add("hidden"));
+        enEls.forEach(el => el.classList.remove("hidden"));
+      }
+    }
+
+    function startTimer() {
+      const disp = $("#timerDisplay");
+      function tick() {
+        const min = Math.floor(timerSeconds / 60);
+        const sec = timerSeconds % 60;
+        disp.textContent = `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+        } else {
+          if (!evaluated) {
+            evaluateNow(true);
+          }
+          clearInterval(handle);
+          disp.textContent = "00:00";
+        }
+      }
+      tick();
+      const handle = setInterval(tick, 1000);
+    }
+
+    function evaluateNow(fromTimer = false) {
+      evaluated = true;
+      $all(".option-row").forEach(row => {
+        row.classList.remove("correct", "wrong-selected");
+      });
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUESTIONS.forEach(q => {
+        const selected = answers[q.id];
+        if (!selected) {
+          unanswered++;
+        } else if (selected === q.correct) {
+          correct++;
+        } else {
+          wrong++;
+        }
+
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const rows = Array.from(card.querySelectorAll(".option-row"));
+        rows.forEach(row => {
+          const key = row.dataset.optKey;
+          if (key === q.correct) {
+            row.classList.add("correct");
+          }
+          if (answers[q.id] && key === answers[q.id] && key !== q.correct) {
+            row.classList.add("wrong-selected");
+          }
+        });
+      });
+
+      const total = QUESTIONS.length;
+      const percent = total ? Math.round((correct / total) * 100) : 0;
+
+      $("#statScore").textContent = `Score: ${correct} / ${total}`;
+      $("#statCorrect").textContent = `Correct: ${correct}`;
+      $("#statWrong").textContent = `Wrong: ${wrong}`;
+      $("#statUnanswered").textContent = `Unanswered: ${unanswered}`;
+      $("#statPercent").textContent = `Percent: ${percent}%`;
+
+      let fb = "";
+      if (percent === 100) fb = "Excellent! Perfect score. Keep it up.";
+      else if (percent >= 80) fb = "Very good! A bit more practice will make it perfect.";
+      else if (percent >= 60) fb = "Good. Revise the mistakes carefully.";
+      else fb = "Needs more practice. Revisit the chapters and try again.";
+
+      if (fromTimer) {
+        fb += " (Auto-submitted due to time up.)";
+      }
+
+      $("#feedbackText").textContent = fb;
+      $("#resultPanel").classList.remove("hidden");
+    }
+
+    function runSelfTest() {
+      let ok = true;
+      let msg = "";
+
+      const ids = QUESTIONS.map(q => q.id);
+      const uniqueIds = new Set(ids);
+      if (ids.length !== uniqueIds.size) {
+        ok = false;
+        msg += "- Duplicate question IDs found.\n";
+      }
+
+      QUESTIONS.forEach(q => {
+        const keys = q.options.map(o => o.key);
+        if (!keys.includes(q.correct)) {
+          ok = false;
+          msg += `- Question ${q.id} has invalid correct key "${q.correct}".\n`;
+        }
+      });
+
+      if (ok) {
+        alert("Self-Test Passed: All question IDs unique and correct options valid.");
+      } else {
+        alert("Self-Test Issues:\n" + msg);
+      }
+    }
+
+    function fillAllCorrect() {
+      QUESTIONS.forEach(q => {
+        answers[q.id] = q.correct;
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const input = card.querySelector(`input[type="radio"][value="${q.correct}"]`);
+        if (input) input.checked = true;
+      });
+      saveAnswers();
+    }
+
+    function fillAllWrong() {
+      QUESTIONS.forEach(q => {
+        const wrongOpt = q.options.find(o => o.key !== q.correct);
+        if (!wrongOpt) return;
+        answers[q.id] = wrongOpt.key;
+        const card = document.querySelector(`article.card[data-qid="${q.id}"]`);
+        if (!card) return;
+        const input = card.querySelector(`input[type="radio"][value="${wrongOpt.key}"]`);
+        if (input) input.checked = true;
+      });
+      saveAnswers();
+    }
+
+    function clearAll() {
+      answers = {};
+      saveAnswers();
+      $all('input[type="radio"]').forEach(i => (i.checked = false));
+      $all(".option-row").forEach(row => {
+        row.classList.remove("correct", "wrong-selected");
+      });
+      $("#resultPanel").classList.add("hidden");
+      evaluated = false;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedAnswers();
+      renderQuiz();
+      $("#languageMode").addEventListener("change", applyLanguageMode);
+      $("#btnEvaluate").addEventListener("click", () => evaluateNow(false));
+      $("#btnPrint").addEventListener("click", () => window.print());
+      $("#btnSelfTest").addEventListener("click", runSelfTest);
+      $("#btnFillCorrect").addEventListener("click", fillAllCorrect);
+      $("#btnFillWrong").addEventListener("click", fillAllWrong);
+      $("#btnClearAll").addEventListener("click", clearAll);
+      startTimer();
+    });
+  </script>
+</body>
+</html>

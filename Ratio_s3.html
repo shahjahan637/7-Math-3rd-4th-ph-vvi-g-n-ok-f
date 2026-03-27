@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Pro HTML Quiz – Shahjahan Ali</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial, sans-serif;background:#f5f5f5;margin:0;padding:20px;}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2{text-align:center;}
+.question{background:#eef;padding:15px;border-radius:8px;margin-bottom:10px;}
+.options div{margin:6px 0;padding:8px;border:1px solid #ccc;border-radius:6px;cursor:pointer;}
+.correct{background:#c5f7c5 !important;}
+.wrong{background:#f7c5c5 !important;}
+button{padding:10px 18px;margin:10px 5px;border:0;border-radius:6px;cursor:pointer;}
+#timer{font-size:20px;font-weight:bold;color:#d00;text-align:center;margin-bottom:10px;}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+<h2>Advanced Pro HTML Quiz – Shahjahan Ali</h2>
+<div id="timer">⏳ 20:00</div>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="resetQuiz()">Clear</button>
+<button onclick="fillCorrect()">Fill All Correct</button>
+<button onclick="fillWrong()">Fill All Wrong</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+let questions = [
+{q:"১) ১২, ১৮, ২৪ এর চতুর্থ সমানুপাতিক কত?", opts:["৩৬","৪২","৪৮","৫০"], ans:0},
+{q:"২) ৯, ১২ এর তৃতীয় সমানুপাতিক কত?", opts:["১৪","১৬","১৮","২০"], ans:1},
+{q:"৩) ট্রেন ৪৫ কিমি/ঘণ্টায় ২ ঘণ্টা গেলে ৩০ কিমি/ঘণ্টায় সময় কত?", opts:["২","৩","৪","৫"], ans:1},
+{q:"৪) ২০ কেজির দাম ৬০০ হলে ৩৫ কেজির দাম কত?", opts:["১০৫০","১০২০","১০৮০","১১০০"], ans:0},
+{q:"৫) ১০০০ টাকায় কিনে ২৫% লাভে বিক্রি → SP কত?", opts:["১২০০","১২৫০","১৩০০","১৪০০"], ans:1},
+{q:"৬) SP=৮০০, ক্ষতি ২০% → CP?", opts:["৯৫০","১০০০","১০৫০","১১০০"], ans:1},
+{q:"৭) SP=১৫০০, লাভ ২৫% → CP?", opts:["১২০০","১২৫০","১৩০০","১৩৫০"], ans:0},
+{q:"৮) ১২, ২০, x সমানুপাতিক → x?", opts:["২৮","৩০","৩২","৩৩.৩৩"], ans:3},
+{q:"৯) ১৫ কেজি আম ৬০০ টাকায়, লাভ ২০% → প্রতি কেজি SP?", opts:["৪৫","৪৮","৫০","৫২"], ans:1},
+{q:"১০) CP=১০০, SP=৮০ → ক্ষতির হার?", opts:["১০%","১৫%","২০%","২৫%"], ans:2},
+{q:"১১) SP=৭২০, লাভ ১০% → CP?", opts:["৬০০","৬২০","৬৫৫","৬৫০"], ans:2},
+{q:"১২) ৮,১০,২৫ এর চতুর্থ সমানুপাতিক?", opts:["৩১.২৫","৩০","৩২","৩৪"], ans:0},
+{q:"১৩) CP=৫০০, SP=৬০০ → লাভ%?", opts:["১০%","১৫%","২০%","২৫%"], ans:2},
+{q:"১৪) ৬০ কিমি/ঘণ্টায় ২ ঘণ্টা → দূরত্ব?", opts:["১০০","১২০","১৪০","১৬০"], ans:1},
+{q:"১৫) SP=১২৫০, লাভ=২৫০ → CP?", opts:["১০০০","৯৫০","৯০০","৮৫০"], ans:0},
+{q:"১৬) ৯:x = ১২:১৬ → x?", opts:["১০","১১","১২","১৩"], ans:2},
+{q:"১৭) ১৮ কেজি=৯০০ → ২৫ কেজি?", opts:["১২০০","১২৫০","১৩০০","১৩৫০"], ans:1},
+{q:"১৮) SP=৯০০, ক্ষতি ১০% → CP?", opts:["৯৫০","১০০০","১১০০","১২০০"], ans:1},
+{q:"১৯) CP=৬০০, SP=৫৭০ → ক্ষতি%?", opts:["২%","৩%","৪%","৫%"], ans:3},
+{q:"২০) SP=৭০০, লাভ ৪০% → CP?", opts:["৫০০","৫০৫","৪৯০","৫১০"], ans:0},
+{q:"২১) ৪,৫,২০ এর চতুর্থ সমানুপাতিক?", opts:["৬","৬.২৫","৭","৮"], ans:1},
+{q:"২২) CP=১২০০, ক্ষতি ১০% → SP?", opts:["১০৮০","১১০০","১০৫০","১০৭০"], ans:0},
+{q:"২৩) CP=১৫০০, SP=১৬৫০ → লাভ%?", opts:["৮%","৯%","১০%","১১%"], ans:2},
+{q:"২৪) ৫০ কিমি/ঘণ্টায় ৬ ঘণ্টা → ৭৫ কিমি/ঘণ্টায় সময়?", opts:["৪","৪.৫","৫","৫.৫"], ans:0},
+{q:"২৫) SP=৪৫০, ক্ষতি ১০% → CP?", opts:["৪৮০","৫০০","৫২০","৫৫০"], ans:1}
+];
+
+let quizDiv = document.getElementById("quiz");
+function loadQuiz(){
+    questions.forEach((q,i)=>{
+        let html = `<div class='question'><b>${q.q}</b><div class='options'>`;
+        q.opts.forEach((o,idx)=>{
+            html+=`<div onclick='select(${i},${idx},this)'>${o}</div>`;
+        });
+        html+=`</div></div>`;
+        quizDiv.innerHTML += html;
+    });
+}
+loadQuiz();
+
+let userAns = Array(questions.length).fill(null);
+
+function select(q,i,el){
+    userAns[q] = i;
+    let opts = el.parentNode.children;
+    for(let x of opts){x.classList.remove("correct","wrong");x.style.background="#fff";}
+    el.style.background="#ddd";
+}
+
+function submitQuiz(){
+    let score=0;
+    document.querySelectorAll(".question").forEach((qDiv,qi)=>{
+        let chosen = userAns[qi];
+        let correct = questions[qi].ans;
+        let opts = qDiv.querySelectorAll(".options div");
+        opts.forEach((op,oi)=>{
+            op.classList.remove("correct","wrong");
+            if(oi===correct) op.classList.add("correct");
+            if(chosen===oi && chosen!==correct) op.classList.add("wrong");
+        });
+        if(chosen===correct) score++;
+    });
+    document.getElementById("result").innerHTML = "Your Score: "+score+" / "+questions.length;
+}
+
+function resetQuiz(){
+    userAns.fill(null);
+    document.querySelectorAll(".options div").forEach(op=>{
+        op.classList.remove("correct","wrong");
+        op.style.background="#fff";
+    });
+    document.getElementById("result").innerHTML="";
+}
+
+function fillCorrect(){
+    userAns = questions.map(q=>q.ans);
+    submitQuiz();
+}
+
+function fillWrong(){
+    userAns = questions.map(q=> (q.ans===0?1:0) );
+    submitQuiz();
+}
+
+// Timer
+let sec=1200;
+setInterval(()=>{
+    if(sec<=0) return;
+    sec--;
+    let m = Math.floor(sec/60);
+    let s = sec%60;
+    document.getElementById("timer").innerHTML = "⏳ "+m+":"+(s<10?"0"+s:s);
+},1000);
+
+</script>
+
+</body>
+</html>
